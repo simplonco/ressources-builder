@@ -366,6 +366,71 @@ Appliquer les mappings de syntaxe (voir section "Règles de conversion" ci-desso
 4. Réécrire les URLs dans le markdown : `![](images/nom-fichier.ext)`
 5. Ne pas mettre de `alt` text pour les images (souvent décoratives)
 
+### Étape 7.2 : Challenges et solutions hébergés sur Google Colab / Drive
+
+**Obligatoire dès que la quest renvoie vers un notebook externe** (`colab.research.google.com/drive/{ID}` ou `drive.google.com/file/d/{ID}`), pour le challenge comme pour la solution. Objectif : la ressource ne doit plus dépendre d'un fichier Google Drive qui peut être supprimé ou rendu privé.
+
+#### 1. Récupérer les notebooks
+
+Pour chaque lien, télécharger le notebook à partir de son `{ID}` :
+
+```bash
+curl -sL "https://drive.google.com/uc?export=download&id={ID}" -o /tmp/quest-{id}-{exercice|solution}.ipynb
+```
+
+Le fichier est accessible seulement s'il s'agit d'un JSON contenant une clé `"cells"`. Une erreur 404 ou une page HTML signifie qu'il est inaccessible.
+
+- **Notebook d'exercices inaccessible** → avertir l'utilisateur et lui demander s'il faut retirer le challenge ou le reconstituer. Ne rien inventer.
+- **Notebook de solution inaccessible** → ce n'est pas bloquant : la solution sera rédigée (point 4).
+
+#### 2. Héberger le notebook d'exercices dans le dépôt
+
+1. Copier le notebook dans `repos/{{DOMAIN}}-{{SLUG}}/challenge.ipynb` :
+   - vider les sorties : `outputs = []` et `execution_count = null` pour chaque cellule de code ;
+   - appliquer les remplacements de termes (`quête` → `ressource`) et corriger les coquilles évidentes dans les cellules Markdown.
+2. Remplacer le lien Drive du README par le notebook hébergé :
+   ```
+   https://colab.research.google.com/github/simplonco/{{DOMAIN}}-{{SLUG}}/blob/main/challenge.ipynb
+   ```
+   Ce lien n'est fonctionnel qu'une fois le dépôt poussé (dépôts `simplonco` publics) : le tester après le déploiement.
+
+#### 3. Intégrer les énoncés dans la page
+
+Dans la section Challenge du README, après le lien vers le notebook :
+
+1. Ajouter la phrase : `Tu trouveras aussi tous les exercices du notebook ci-dessous.`
+2. Pour chaque exercice du notebook, ajouter :
+   - un titre, sous le titre `Challenge` ;
+   - l'énoncé, harmonisé avec la ressource : tutoiement, « affiche » plutôt que « renvoie » quand le programme doit afficher, bornes ou cas ambigus précisés (ex : « bornes incluses ») ;
+   - le code fourni par le notebook (listes, variables de départ), dans un bloc ` ```python ` ;
+   - la capture de la sortie attendue, si le notebook en contient une : les images sont intégrées en base64 dans les cellules Markdown (`data:image/png;base64,...`). Les décoder dans `images/sortie-attendue-{exercice}.png`.
+3. Garder la section des critères (`Critères de validation` / `Critères d'acceptation`) après les exercices.
+
+#### 4. Intégrer les solutions dans `solution.md`
+
+**Ne jamais publier un lien externe vers une solution.** `solution.md` contient la solution de chaque exercice :
+
+- une phrase d'introduction avec un lien vers le notebook hébergé, en précisant que ce n'est pas la seule solution possible ;
+- pour chaque exercice : le même titre que dans le README, l'énoncé en citation (`> `), le code dans un bloc ` ```python `, puis une courte explication si elle aide (piège, notion clé).
+
+Sources de la solution :
+- si le notebook de solution est accessible, partir de son code, **sans le considérer comme juste** : il peut contenir des bugs ou suivre une ancienne version de l'énoncé ;
+- sinon, rédiger la solution.
+
+Dans les deux cas, n'utiliser que les notions vues dans la ressource et les précédentes. Mentionner une écriture plus avancée en remarque seulement.
+
+#### 5. Vérifier chaque solution par exécution
+
+**Obligatoire avant tout enregistrement.** Une solution non vérifiée ne doit pas être publiée.
+
+1. Exécuter chaque extrait avec `python3`, en fournissant les saisies `input()` sur l'entrée standard.
+2. Tester plusieurs entrées, dont les cas limites : bornes des conditions, zéro, valeurs égales, nombres négatifs.
+3. Comparer la sortie à un résultat **calculé indépendamment** du code testé (autre formule, force brute, fonction de la bibliothèque standard) et aux captures de sortie attendue.
+4. S'assurer que le code publié dans `solution.md` est identique au code testé.
+5. Si l'énoncé laisse une ambiguïté qui change le résultat, retenir l'interprétation la plus naturelle, la rendre explicite dans l'énoncé de la page et la signaler à l'utilisateur.
+
+Récapituler à l'utilisateur : les notebooks accessibles ou non, les bugs trouvés dans les solutions d'origine, les interprétations retenues et le nombre de vérifications réussies.
+
 ### Étape 7.5 : Vérification de fidélité
 
 **Obligatoire avant tout enregistrement.** Cette étape compare le README.md généré avec le JSON source pour détecter les écarts.
@@ -993,6 +1058,7 @@ Les templates se trouvent dans `templates/` :
 repos/{{DOMAIN}}-{{SLUG}}/
 ├── README.md                  # Page principale (content)
 ├── solution.md                # Page solution (si existe)
+├── challenge.ipynb            # Notebook du challenge (si la quest en utilise un, voir Étape 7.2)
 ├── images/                    # Images téléchargées
 ├── _config.yml                # Config Jekyll
 ├── Gemfile                    # Dépendances

@@ -102,6 +102,14 @@ gh run list --repo simplonco/{repo-name} --limit 1
 
 Si le build échoue → afficher les logs et aider à diagnostiquer.
 
+Si le dépôt contient un `challenge.ipynb` (voir `jekyll-create`, Étape 7.2), vérifier que le notebook est bien accessible depuis GitHub, car c'est ce fichier qu'ouvre le lien Colab des pages :
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://raw.githubusercontent.com/simplonco/{repo-name}/main/challenge.ipynb
+```
+
+Un code autre que `200` (dépôt privé, fichier absent) → le signaler à l'utilisateur : le lien `https://colab.research.google.com/github/simplonco/{repo-name}/blob/main/challenge.ipynb` ne fonctionnera pas.
+
 ### Étape 7 : Enregistrement dans le registre
 
 La ressource passe du statut « En cours » (REGISTRY.md) à « Terminé » (registry.jsonl).
