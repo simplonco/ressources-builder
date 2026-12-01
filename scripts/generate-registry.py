@@ -12,6 +12,7 @@ from collections import defaultdict
 JSONL_PATH = "registry.jsonl"
 REGISTRY_DIR = "registry"
 INDEX_PATH = "REGISTRY.md"
+LEVELS = ("débutant", "intermédiaire", "avancé")
 
 
 def load_registry(path):
@@ -22,6 +23,20 @@ def load_registry(path):
             if line:
                 entries.append(json.loads(line))
     return entries
+
+
+def validate_levels(entries):
+    """Vérifie que chaque fiche a un champ `level` parmi les valeurs autorisées."""
+    errors = [
+        f"  - {e.get('slug', e.get('title'))} : {e.get('level')!r}"
+        for e in entries
+        if e.get("level") not in LEVELS
+    ]
+    if errors:
+        raise SystemExit(
+            f"Champ `level` absent ou invalide (attendu : {', '.join(LEVELS)}) :\n"
+            + "\n".join(errors)
+        )
 
 
 def slugify(text):
@@ -61,8 +76,8 @@ def extract_en_cours_section(path):
 
 def generate_domain_md(domain, entries, slug_index):
     lines = [f"# {domain}\n"]
-    lines.append("| Titre | Variante de | ID | Repos | Site |")
-    lines.append("|-------|-------------|-----|-------|------|")
+    lines.append("| Titre | Niveau | Variante de | ID | Repos | Site |")
+    lines.append("|-------|--------|-------------|-----|-------|------|")
     for e in sorted(entries, key=lambda x: x["title"]):
         title = e["title"]
         anchor = f"#{slugify(title)}"
@@ -97,7 +112,7 @@ def generate_domain_md(domain, entries, slug_index):
         else:
             site_link = "—"
 
-        lines.append(f"| {title_link} | {variant_link} | {eid} | {repo_link} | {site_link} |")
+        lines.append(f"| {title_link} | {e['level']} | {variant_link} | {eid} | {repo_link} | {site_link} |")
     lines.append("")
     return "\n".join(lines)
 
@@ -132,6 +147,7 @@ def generate_index_md(domains_data, en_cours_lines):
 
 def main():
     entries = load_registry(JSONL_PATH)
+    validate_levels(entries)
 
     os.makedirs(REGISTRY_DIR, exist_ok=True)
 

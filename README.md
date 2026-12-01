@@ -17,6 +17,7 @@ Outil de création de ressources pédagogiques Jekyll déployées sur GitHub Pag
     - [Par titre ou résumé](#par-titre-ou-résumé)
     - [Par topic](#par-topic)
     - [Par domaine](#par-domaine)
+    - [Par niveau](#par-niveau)
   - [Fonctionnement](#fonctionnement)
     - [Création d'une ressource](#création-dune-ressource)
     - [Conversion d'une quest](#conversion-dune-quest)
@@ -84,6 +85,7 @@ Le fichier `registry.jsonl` est la source de vérité. Chaque ligne JSON contien
 | `summary` | Résumé descriptif du contenu | `"Ressource d'introduction à Flexbox..."` |
 | `topics` | Liste de mots-clés | `["css", "css-flexbox", "layout"]` |
 | `domain` | Domaine de la ressource | `"dev-web"` |
+| `level` | Niveau visé : `"débutant"`, `"intermédiaire"` ou `"avancé"` | `"débutant"` |
 | `slug` | Identifiant URL | `"dev-web-css-4-flexbox"` |
 
 ### Par titre ou résumé
@@ -113,6 +115,13 @@ Consulter directement le fichier du domaine correspondant :
 ```bash
 ls registry/          # dev-web.md, design.md, …
 cat registry/dev-web.md
+```
+
+### Par niveau
+
+```bash
+# Trouver les ressources d'un niveau donné (débutant, intermédiaire ou avancé)
+grep '"level": "intermédiaire"' registry.jsonl
 ```
 
 > **Astuce** : vous pouvez aussi demander à l'agent IA de chercher pour vous — par exemple *« Trouve les ressources sur Flexbox »* ou *« Quelles ressources abordent le thème Git ? »*.

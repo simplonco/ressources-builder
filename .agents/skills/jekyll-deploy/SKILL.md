@@ -134,15 +134,22 @@ La ressource passe du statut « En cours » (REGISTRY.md) à « Terminé » (reg
    
    e. **Avertissement doublons** : si un topic proposé est très similaire à un topic existant (ex: `js` vs `javascript`), avertir et suggérer la forme existante.
 
+4. **Proposer le niveau** :
+   a. Déduire le niveau du contenu (public visé, prérequis, complexité des notions). Seules trois valeurs sont autorisées : `débutant`, `intermédiaire`, `avancé`.
+
+   b. Appeler l'outil `question` avec `{ "questions": [{ "question": "Niveau de cette ressource ?", "header": "Niveau", "options": [{"label": "débutant", "description": "..."}, {"label": "intermédiaire", "description": "..."}, {"label": "avancé", "description": "..."}] }] }`, en plaçant le niveau déduit en premier avec la mention « (suggéré) » dans sa description.
+
+   c. Le résumé doit mentionner le même niveau que le champ `level` (ex: « Niveau débutant. »).
+
 #### 7.2 Ajouter la fiche au registre
 
 Ajouter une entrée dans `registry.jsonl` avec le statut `done` :
 
 ```json
-{"id": {{quest_id}}, "title": "{{TITRE}}", "domain": "{{DOMAIN}}", "slug": "{{DOMAIN}}-{{SLUG}}", "status": "done", "topics": [{{TOPICS}}], "repo_url": "https://github.com/simplonco/{{DOMAIN}}-{{SLUG}}", "site_url": "https://simplonco.github.io/{{DOMAIN}}-{{SLUG}}/", "summary": "{{RÉSUMÉ}}"}
+{"id": {{quest_id}}, "title": "{{TITRE}}", "domain": "{{DOMAIN}}", "level": "{{NIVEAU}}", "slug": "{{DOMAIN}}-{{SLUG}}", "status": "done", "topics": [{{TOPICS}}], "repo_url": "https://github.com/simplonco/{{DOMAIN}}-{{SLUG}}", "site_url": "https://simplonco.github.io/{{DOMAIN}}-{{SLUG}}/", "summary": "{{RÉSUMÉ}}"}
 ```
 
-Note : le champ `id` est optionnel (uniquement pour les ressources créées via quest JSON).
+Note : le champ `id` est optionnel (uniquement pour les ressources créées via quest JSON). Le champ `level` est obligatoire et vaut `débutant`, `intermédiaire` ou `avancé`.
 
 #### 7.3 Régénérer les registres
 

@@ -2,8 +2,6 @@
 
 ## 🔄 En cours (0)
 
-
-
 ## ✅ Terminé (90)
 
 - [design](registry/design.md) (3)
