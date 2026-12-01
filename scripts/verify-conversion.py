@@ -106,8 +106,8 @@ def count_paragraphs(content):
             continue
         if re.match(r'^!\[', stripped):
             continue
-        # Ignorer les lignes Jekyll ({% %}, {:.})
-        if re.match(r'^\{[%{]', stripped):
+        # Ignorer les lignes Jekyll ({% %}, {{ }}, {:.alert-info})
+        if re.match(r'^\{[%{:]', stripped):
             continue
         # Ignorer HTML inline (<details>, <summary>, etc.)
         if re.match(r'^<', stripped):
@@ -289,16 +289,35 @@ def verify(quest_id):
     with open(readme_path) as f:
         readme_content = f.read()
 
+    # Le contenu des pages solution du JSON est converti dans solution.md :
+    # on l'ajoute pour ne pas signaler ses titres comme manquants.
+    solution_path = readme_path.parent / 'solution.md'
+    if solution_path.exists():
+        with open(solution_path) as f:
+            readme_content += '\n\n' + f.read()
+
     print(f"🔍 Vérification de fidélité pour quest-{quest_id}: {title}")
     print(f"   JSON: {json_path}")
     print(f"   README: {readme_path}")
+    if solution_path.exists():
+        print(f"   Solution: {solution_path}")
     print(f"   Pages JSON: {len(data['pages'])}\n")
 
     errors = 0
     warnings = 0
 
     # 1. Comparer les titres (correspondance floue)
-    json_titles = extract_titles(json_content)
+    # « Sommaire » est volontairement supprimé à la conversion (Jekyll génère la table des matières)
+    json_titles = [t for t in extract_titles(json_content) if normalize_title(t) != 'sommaire']
+
+    # Contenu « solution » du JSON : pages de type solution, ou texte après le séparateur ==$==.
+    # Quand solution.md existe, ce contenu peut avoir été remplacé par les solutions détaillées
+    # (jekyll-create, Étape 7.2) : ses titres ne sont alors pas exigés.
+    solution_json = '\n'.join(p['content'] for p in data['pages'] if p.get('chapter_type') == 'solution')
+    solution_json += '\n'.join(p['content'].split('==$==', 1)[1] for p in data['pages'] if '==$==' in p['content'])
+    if solution_path.exists():
+        solution_titles = {normalize_title(t) for t in extract_titles(solution_json)}
+        json_titles = [t for t in json_titles if normalize_title(t) not in solution_titles]
     readme_titles = extract_titles(readme_content)
 
     json_titles_norm = [normalize_title(t) for t in json_titles]
@@ -371,7 +390,8 @@ def verify(quest_id):
     # 4. Vérifier les images
     images = check_images(json_content, readme_content, str(readme_path))
     if images['json_count'] > 0:
-        img_status = "✅" if images['local_count'] == images['json_count'] else "❌"
+        # Des images en plus (ex : captures de sortie attendue d'un challenge) ne sont pas une erreur
+        img_status = "✅" if images['local_count'] >= images['json_count'] else "❌"
         print(f"\n🖼️  Images: {images['local_count']}/{images['json_count']} {img_status}")
         if images['local_count'] < images['json_count']:
             errors += 1

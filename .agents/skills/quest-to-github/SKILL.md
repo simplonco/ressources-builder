@@ -77,7 +77,7 @@ Quand l'utilisateur demande de convertir une quest (ex: "Convertis quest-2114.js
 
 1. Chercher le `quest_id` dans `registry.jsonl` :
    ```
-   grep(pattern="\"id\":{{quest_id}}", path=".", include="registry.jsonl")
+   grep(pattern="\"id\": *{{quest_id}},", path=".", include="registry.jsonl")
    ```
 2. Si trouvé :
    - Informer l'utilisateur : "Cette quest a déjà été convertie : {URL_DU_DEPOT}"

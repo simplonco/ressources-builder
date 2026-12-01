@@ -23,7 +23,7 @@ Crée une variante d'une ressource existante en clonant le dépôt parent et en 
 
 1. Chercher le titre dans `registry.jsonl` :
    ```
-   grep(pattern="\"title\":\"{titre}\"", path=".", include="registry.jsonl")
+   grep(pattern="\"title\": *\"{titre}\"", path=".", include="registry.jsonl")
    ```
 2. Si correspondance exacte → continuer
 3. Si plusieurs résultats partiels → appeler l'outil `question` avec `{ "questions": [{ "question": "Plusieurs ressources correspondent. Laquelle ?", "header": "Parent", "options": [{"label": "Titre 1", "description": "…"}, {"label": "Titre 2", "description": "…"}] }] }`

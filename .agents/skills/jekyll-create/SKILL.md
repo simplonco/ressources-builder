@@ -311,7 +311,7 @@ Quand l'utilisateur fournit un fichier JSON de quest à convertir.
 
 1. **Vérifier si la quest a déjà été convertie** :
    ```
-   grep(pattern="\"id\":{{quest_id}}", path=".", include="registry.jsonl")
+   grep(pattern="\"id\": *{{quest_id}},", path=".", include="registry.jsonl")
    ```
    - Si trouvé : informer l'utilisateur ("Cette quest a déjà été convertie : {URL}") et appeler l'outil `question` avec `{ "questions": [{ "question": "Cette quest est déjà convertie. Continuer (écraser) ?", "header": "Doublon", "options": [{"label": "Continuer", "description": "Écraser la conversion"}, {"label": "Annuler", "description": "Ne rien faire"}] }] }`
 
@@ -404,7 +404,7 @@ Dans la section Challenge du README, après le lien vers le notebook :
    - l'énoncé, harmonisé avec la ressource : tutoiement, « affiche » plutôt que « renvoie » quand le programme doit afficher, bornes ou cas ambigus précisés (ex : « bornes incluses ») ;
    - le code fourni par le notebook (listes, variables de départ), dans un bloc ` ```python ` ;
    - la capture de la sortie attendue, si le notebook en contient une : les images sont intégrées en base64 dans les cellules Markdown (`data:image/png;base64,...`). Les décoder dans `images/sortie-attendue-{exercice}.png`.
-3. Garder la section des critères (`Critères de validation` / `Critères d'acceptation`) après les exercices.
+3. Après les exercices, ne garder que les critères d'auto-évaluation, sous le titre `Critères de réussite`. Retirer toute consigne de soumission ou de validation (voir « Pas de soumission ni de validation » dans les règles de conversion).
 
 #### 4. Intégrer les solutions dans `solution.md`
 
@@ -589,6 +589,44 @@ Informer l'utilisateur que le brouillon a été annulé. Aucun fichier dans `reg
 |--------------|-------------|
 | `quête` | `ressource` |
 | `À la fin de cette quête tu sauras` | `Objectifs` |
+
+### Pas de soumission ni de validation
+
+Les ressources ne sont plus des quêtes : les apprenants les réalisent **en autonomie**, sans rendu à soumettre, sans validation ni correction par un pair ou un formateur. Retirer tout ce qui suppose une soumission :
+
+- les consignes de rendu : « soumets ton lien », « N'oublie pas de soumettre ton lien à la quête », « poste le lien vers ton notebook en commentaire pour validation », « rends-le accessible en lecture à toute personne disposant du lien »… ;
+- les critères qui ne servent qu'à valider un rendu, par exemple « Le fichier en lien est consultable » ;
+- toute mention d'une correction ou d'une validation par un pair ou un formateur.
+
+Garder les critères qui aident l'apprenant à **vérifier lui-même** son travail (ex : « Toutes les questions sont résolues », « Avoir bien organisé les planètes ») sous un titre `Critères de réussite`. Si aucun critère ne reste, supprimer la section. Quand une solution existe, l'apprenant s'auto-corrige avec elle : le lien `[Voir la solution](solution)` suffit.
+
+Ne pas appliquer le remplacement `quête` → `ressource` à ces phrases : elles doivent disparaître, pas devenir « soumets ton lien à la ressource ».
+
+### Retours à la ligne
+
+Jekyll (kramdown) n'affiche pas les retours à la ligne simples : deux lignes de texte qui se suivent sont fusionnées en un seul paragraphe. La plateforme d'origine, elle, affichait chaque ligne séparément.
+
+Ajouter **deux espaces en fin de ligne** (saut de ligne Markdown) à chaque ligne de texte suivie d'une autre ligne de texte du même paragraphe.
+
+Avant (rendu sur une seule ligne) :
+```markdown
+Suis le lien ci-dessous et réalise les exercices.
+**N'oublie pas de faire une copie du notebook avant de commencer**
+[Python 1.1 Les variables](https://…)
+```
+
+Après (`␣` représente une espace, à ne pas écrire tel quel) :
+```markdown
+Suis le lien ci-dessous et réalise les exercices.␣␣
+**N'oublie pas de faire une copie du notebook avant de commencer**␣␣
+[Python 1.1 Les variables](https://…)
+```
+
+Ne pas ajouter ces espaces :
+- à l'intérieur des blocs de code ;
+- avant une ligne qui commence un élément de liste, un titre, un tableau, une citation, une balise HTML ou Liquid (`{% … %}`) ;
+- avant une ligne d'attribut kramdown (`{:.alert-info}`), qui doit suivre directement son paragraphe ;
+- sur la dernière ligne d'un paragraphe.
 
 ### Titres
 
@@ -841,7 +879,7 @@ Après :
 
 Utiliser l'URL de déploiement depuis `registry.jsonl` :
 ```
-grep(pattern="\"id\":{{quest_id}}", path=".", include="registry.jsonl")
+grep(pattern="\"id\": *{{quest_id}},", path=".", include="registry.jsonl")
 ```
 Extraire le champ `site_url` de la ligne JSON retournée.
 Si la quest cible n'est pas dans le registre, avertir l'utilisateur et lui demander quoi faire.
