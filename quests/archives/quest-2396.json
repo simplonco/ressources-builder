@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T17:45:55+01:00",
+  "locale": "fr",
+  "quest_id": 2396,
+  "revision": {
+    "id": 12489,
+    "state": "published",
+    "title": "1.2 Python - Les opérateurs",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 12477,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nDans cette quête, tu apprendras à manipuler les opérateurs en Python.\n\n\n### Objectifs\n\n✅ Etre en mesure de réaliser des calculs en Python\n✅ Savoir écrire des conditions complexes \n\n\n### Sommaire\n\n### Qu'est ce qu'un opérateur en python ?\n\nUn opérateur est un symbole (`+`, `>`, `<=`...) ou un mot réservé (`and`, `or`, `is`...) permettant de réaliser une opération.\n\n```alert-info\nLe symbole `=`que nous avons utilisé à la quête précédente est également un opérateur, plus précisément l'opérateur d'affectation.\n\n```\n\nLes opérateurs sont essentiels en programmation : ils permettent de réaliser des opérations mathématiques entre des variables (opérateurs arithmétiques), de comparer des valeurs (opérateurs de comparaison) ou de combiner des expressions vraies ou fausses (opérateurs logiques).\n\n\n### Les opérateurs arithmétiques\n\nCes opérateurs permettent d'effectuer des opérations mathématiques comme par exemple l'addition ou encore la soustraction. Voici une liste des opérateurs arithmétiques que tu utiliseras fréquemment :\n\n![](https://storage.googleapis.com/quest_editor_uploads/elYwu5Lyj3gdPnvzGHirOwEytwt0QjqW.png)\n\n\n### Les opérateurs de comparaison\n\nCes opérateurs permettent de comparer deux valeurs, et le résultat est un booléen (`True` ou `False`). Voici une liste des opérateurs de comparaison avec des exemples :\n\n![](https://storage.googleapis.com/quest_editor_uploads/r9PUIv8lMfay6pu9t7VKO6UnsLXguvzK.png)\n\n\n### Les opérateurs logiques\n\nComme pour les opérateurs de comparaison, les opérateurs logiques renvoient un booléen. Tu rencontreras les opérateurs `and`, `or`, et `not`. Le tableau ci-dessous montre quelques exemples :\n\n![](https://storage.googleapis.com/quest_editor_uploads/O64nfbRsTE149RCmS8TS10UBpBg8n9Ow.png)\n\n\n### Quiz\n\n```quiz\ntrue|||true|||true\n# Quel est le résultat de l'expression (-22 // 5) ?\n[x] -5\n[] 4\n[] 3\n[] -4\n# Quel est le résultat de l'expression (2 * 4 ** 2 * 5) ?\n[] 320\n[x] 160\n[] 1073741824\n# Quel est le résultat de l'expression 32 % 5 ?\n[x] 2\n[] 6\n[] 32\n[] 5\n# Parmi les opérateurs suivants lesquels sont des opérateurs logiques\n[x] and\n[] +\n[] =\n[x] or\n[x] not\n```\n\n\n### Challenge\n\nDans ce challenge, tu mettras en pratique ce que tu as appris précédemment. Suis le lien ci-dessous et réalise les exercices.\n**N'oublie pas de faire une copie du google colab sur ton propre Drive avant de commencer les exercices**\n[Python 1.2 Les opérateurs](https://colab.research.google.com/drive/1ASRk2qIvGkZCmf2YMKyuxrhOuSk4cjje?usp=sharing)\n\n#### Critères de validation\n\nN'oublie pas de soumettre ton lien à la quête une fois que tu as terminé !"
+    },
+    {
+      "id": 12505,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "# Proposition de solution\nDans ce [notebook](https://colab.research.google.com/drive/1YO73qF7JQXvEFZxrA_iNHJIWqxHeqfeb?usp=sharing) , tu trouveras une solution au challenge. Ce n'est pas la seule possible, mais elle fonctionne !"
+    }
+  ]
+}
