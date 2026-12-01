@@ -2,7 +2,7 @@
 
 Outil de création de ressources pédagogiques Jekyll déployées sur GitHub Pages. Il embarque également un convertisseur pour migrer d'anciennes ressources (appelées « quêtes » / « quests ») vers le nouveau format.
 
-80 ressources déjà en ligne — [Voir le registre](REGISTRY.md).
+[Voir le registre](REGISTRY.md).
 
 ## Sommaire
 
@@ -13,7 +13,10 @@ Outil de création de ressources pédagogiques Jekyll déployées sur GitHub Pag
   - [Commandes principales](#commandes-principales)
     - [Création de ressources](#création-de-ressources)
     - [Conversion de quêtes (legacy)](#conversion-de-quêtes-legacy)
-  - [Recherche de contenus](#recherche-de-contents)
+  - [Recherche de contenus](#recherche-de-contenus)
+    - [Par titre ou résumé](#par-titre-ou-résumé)
+    - [Par topic](#par-topic)
+    - [Par domaine](#par-domaine)
   - [Fonctionnement](#fonctionnement)
     - [Création d'une ressource](#création-dune-ressource)
     - [Conversion d'une quest](#conversion-dune-quest)
@@ -68,6 +71,7 @@ Créer une ressource
 | Commande | Description |
 |----------|-------------|
 | `Convertis quest {id}` | Convertir une ancienne quest Odyssey JSON en ressource Jekyll |
+| `Convertis toutes les quest en /todo` | Convertir plusieurs quêtes Odyssey JSON en ressource Jekyll |
 | `Liste les quests en attente` | Voir les fichiers JSON en attente de conversion (dossier `quests/todo/`) |
 
 ## Recherche de contenus
