@@ -596,7 +596,8 @@ Les ressources ne sont plus des quêtes : les apprenants les réalisent **en aut
 
 - les consignes de rendu : « soumets ton lien », « N'oublie pas de soumettre ton lien à la quête », « poste le lien vers ton notebook en commentaire pour validation », « rends-le accessible en lecture à toute personne disposant du lien »… ;
 - les critères qui ne servent qu'à valider un rendu, par exemple « Le fichier en lien est consultable » ;
-- toute mention d'une correction ou d'une validation par un pair ou un formateur.
+- toute mention d'une correction ou d'une validation par un pair ou un formateur ;
+- tout renvoi vers une aide humaine synchrone : « n'hésite pas à demander de l'aide à ton formateur », « demande à tes camarades », « vois avec ton mentor »… Les ressources doivent pouvoir être suivies en asynchrone, sans personne à qui s'adresser. Supprimer la phrase entière, avec l'éventuel encadré qui la porte (ex : un `alert-warning` « IMPORTANT » qui ne contient que cette mention).
 
 Garder les critères qui aident l'apprenant à **vérifier lui-même** son travail (ex : « Toutes les questions sont résolues », « Avoir bien organisé les planètes ») sous un titre `Critères de réussite`. Si aucun critère ne reste, supprimer la section. Quand une solution existe, l'apprenant s'auto-corrige avec elle : le lien `[Voir la solution](solution)` suffit.
 

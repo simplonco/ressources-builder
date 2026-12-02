@@ -189,6 +189,10 @@ def check_blocks_in_readme(blocks, json_content, readme_content):
     if blocks['ressource']:
         conversions['ressource'] = '{:.alert-info}' in readme_content
 
+    if blocks['quests']:
+        # Lien vers une autre ressource (ou section Pré-requis) déployée sur GitHub Pages
+        conversions['quests'] = 'github.io/' in readme_content
+
     if blocks['xtext_story']:
         # Vérifier que le contenu du bloc est dans un blockquote
         xtext_blocks = re.findall(r'```\s*xtext\s+story\n(.*?)```', json_content, re.DOTALL)
