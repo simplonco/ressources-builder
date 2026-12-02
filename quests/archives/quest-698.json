@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:16:43+01:00",
+  "locale": "fr",
+  "quest_id": 698,
+  "revision": {
+    "id": 14311,
+    "state": "published",
+    "title": "2.4 Python - Les listes",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 16942,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nUne **liste** est une suite de variables alignées dans une boite. Il s'agit d'un type de variable très intéressante et très flexible. Tu les rencontreras *extrêmement* souvent.\n\n![](https://blog.finxter.com/wp-content/uploads/2020/07/pythonlist-scaled.jpg)\n\n### Objectifs\n✅ Comprendre ce qu'est une liste\n✅ Manipuler des listes\n\n### Sommaire\n\n### Les listes\n\n![](https://i.ytimg.com/vi/KAXvMbD1Zac/maxresdefault.jpg)\n\nComme dit plus haut, une liste est une structure de données permettant de regrouper des données dans une boîte.\n\nComme les string, les listes sont des objets, comme à peu près tout en Python (plus de détails dans une prochaine quête). \n\n💡Contrairement aux strings, les listes sont mutables. Les éléments d'une liste peuvent être modifiés par d'autres éléments, tout en gardant la même `id`.\n\n```python\nlist_name = [\"Léon\", \"René\", \"Bernard\"]   \nprint(id(list_name))  \n\n>>> 140194799193536\n\nlist_name[0] = \"Babar\" \nprint(id(list_name)) \n\n>>> 140194799193536\n```\n\nUn objet liste permet d'effectuer des actions (méthodes) différentes des objets string (logique, ce n'est pas le même type d'objet). \n\nOn peut parcourir une liste, accéder à un élément, modifier un élément à une certaine position, supprimer un élément, effectuer des calculs (par exemple additionner tous les nombres d'une liste)...\n\nEn tant que boîte, une liste peut contenir tout ce qu'on veut. \nElle peut même contenir d'autres listes ! ![](https://blog.finxter.com/wp-content/uploads/2020/04/listoflist-1024x576.jpg) \nEn fonction de l'agencement de la liste, elle aura une ou plusieurs dimensions, exactement comme les matrices en mathématiques. \nBref la liste est très pratique.\n\nLes ressources t'aideront à en apprendre davantage. Après les avoir regardées, passe au challenge ;-)\n\n```resource\nhttps://www.geeksforgeeks.org/iterate-over-a-list-in-python/\n# Comment itérer sur une list ?\n```\n\n```resource\nhttps://python.doctor/page-apprendre-listes-list-tableaux-tableaux-liste-array-python-cours-debutant\n# Les listes python - python doctor\n```\n\n```resource\nhttps://railsware.com/blog/python-for-machine-learning-indexing-and-slicing-for-lists-tuples-strings-and-other-sequential-types/\n# Sélectionner les données dans une liste\n```\n\n```resource\nhttps://www.w3schools.com/python/python_lists.asp\n# Python Lists - W3School\n```\n\n### Challenge\n\nDans ce challenge tu vas t'entraîner à la manipulation de listes.\n\nCrée une copie du notebook ci-après et réalise les missions qui s'y trouve : [2.4 Python - Lists](https://colab.research.google.com/drive/1yoemK7aOsHZoUHrf06W1270XTd__02NB?usp=sharing)\n\nUne fois réalisé, poste le lien vers ton notebook en commentaire pour validation, sans oublier de le rendre accessible en lecture pour toute personne disposant du lien.\n\n#### Critères de validation\n\n* Le notebook est accessible en lecture pour toutes personnes disposant du lien\n* Les exercices ont été correctement codés"
+    },
+    {
+      "id": 16943,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Tu trouveras dans [ce notebook](https://drive.google.com/file/d/1WNrfvzc6_JwFWyhgtOIxHau-Ys6D1NT2/view?usp=sharing) une correction possible au challenge. Ce n'est pas la seule qui existe, mais elle fonctionne !"
+    }
+  ]
+}

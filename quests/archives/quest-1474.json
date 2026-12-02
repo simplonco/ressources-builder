@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:17:03+01:00",
+  "locale": "fr",
+  "quest_id": 1474,
+  "revision": {
+    "id": 12467,
+    "state": "published",
+    "title": "3.5 Python - Functions - Helping Statisticians - Part 4 (advanced)",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 12435,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nPas de nouvelle notion ici, mais un algorithme avancé. Tu poursuivra ta mission d'aide aux statisticiens.\n\n✅ Maîtrise de l'algorithmie Python\n\n### Sommaire\n\n### Challenge\n\nDans ce challenge, tu devras réaliser tous les exercices contenus dans le notebook suivant : [Notebook Helping statisticians - Part 4](https://colab.research.google.com/drive/1NZE6jnHwthdHw8MWso8CRdvXQ1qyrHne?usp=sharing)\n\nTu dois créer une copie du notebook et remplir les missions qu'il contient.\nPublies ensuite le lien vers tonGoogle Collaboratory comme solution.\n\n![](https://pbs.twimg.com/media/CWso4KeW4AAoRu6.png)\n\n#### Critères de validation\n\n* Le fichier lié peut être recherché et lu.\n* Toutes les missions sont codées correctement et testées."
+    },
+    {
+      "id": 12436,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/12cdZ2pOtM0KsFXmguxnKbMBQlGYdPY2W?usp=sharing)"
+    }
+  ]
+}

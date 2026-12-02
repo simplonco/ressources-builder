@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:16:51+01:00",
+  "locale": "fr",
+  "quest_id": 1858,
+  "revision": {
+    "id": 14314,
+    "state": "published",
+    "title": "2.7 Python - Sets",
+    "description": "Quest about Sets"
+  },
+  "pages": [
+    {
+      "id": 12305,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\nAs-tu déjà eu besoin d'obtenir uniquement les valeurs distinctes qui étaient dans une liste ?\n\nEh bien, ne cherches pas plus loin mon ami ! Les sets sont là pour toi !\nAllons-y et voyons pourquoi.\n\n### Objectifs\n\n✅ Ce que sont les sets et pourquoi ils sont si utiles.\n✅ Les méthodes les plus utilisées\n\n### Sommaire\n\n### Qu'est-ce qu'un Set ?\n\nLes sets sont une collection bien définie d'éléments **non ordonnés** et **uniques**. Si cette définition te semble familière en mathématiques, tu as raison. Les sets sont la pierre angulaire de la [théorie des ensembles](https://en.wikipedia.org/wiki/Set_theory).\n\nContrairement aux listes ou aux tuples, ils n'ont pas d'ordre et ne peuvent pas avoir d'éléments répétés.\nComme les clés d'un dictionnaire, chaque élément ne peut apparaître qu'une seule fois ! Mais aucune valeur ne leur est attachée.\n\nComparons-les en utilisant du code. Exécutes les lignes suivantes dans un notebook :\n\n```python\nlist_of_numbers = [2, 3, 4, 2, 6, 2, 9]\ntuple_of_numbers = tuple(list_of_numbers)\nset_of_numbers = set(list_of_numbers)  # This is how to make a set from a list\nprint('This is a: ', list_of_numbers)\nprint('This is a tuple: ', tuple_of_numbers)\nprint('This is a set: ', set_of_numbers)  \nprint('Type of the variable set_of_numbers: ', type(set_of_numbers))\n```\n\nEst-ce que tu vois les différences ?\n\n```hidden\nClick to reveal|||text|||Clique pour avoir une réponse|||0|||\nLes sets sont reconnaissables aux accolades. \nDe plus, ils n'ont jamais de valeurs répétées.\n```\n\n#### Pourquoi les sets sont-ils utiles ?\n\nPour comprendre quand et comment utiliser les sets, prenons un exemple.\n\nTu es en train d'écrire un morceau de code. Tu es en train de taper avec certitude, quand soudain tu t'arrêtes, car tu viens d'arriver à un point du code où tu dois compter toutes les valeurs distinctes dans une liste et mettre en évidence celle qui est la plus utilisée. La raison pourrait être par exemple pour chercher à connaître le client le plus fréquent du magasin qui t'as embauché ou le film le plus regardé sur Netflix.\n\nPour les besoins de notre exemple, nous considérerons une liste de nombres:\n\n```python\nlist_of_values = [24, 55, 19, 71, 42, 48, 37, 25, 74, 17, 65, 72, 91, 70, 47, 50, 15, 48, 27, 60, 67, 3, 20, 82, 57, 9, 76, 70, 89, 19, 93, 26, 85, 87, 0, 15, 80, 23, 78, 78, 33, 36, 31, 72, 57, 0, 40, 28, 56, 8, 62, 78, 95, 31, 51, 39, 0, 14, 73, 75, 60, 38, 97, 21, 43, 44, 17, 23, 79, 69, 10, 95, 73, 8, 30, 70, 43, 2, 7, 30, 68, 59, 79, 4, 50, 96, 19, 90, 23, 67, 15, 85, 27, 61, 10, 15, 62, 64, 30, 36, 11]\nprint(f'Our list is {len(list_of_values)} values long.')\n```\n\nDans le domaine de la Data, nous devons souvent traiter un grand nombre de valeurs. Il n'est pas vraiment possible de les examiner toutes pour déterminer les valeurs distinctes à prendre en compte.\nDonc, allons-y et utilisons des sets.\n\n```python\nset_of_values = set(list_of_values)\nprint(f'Our list is {len(set_of_values)} values long.')\n```\n\nComme tu peux le voir, il y avait un certain nombre de valeurs uniques. Il aurait fallu un peu de temps pour les trouver toutes.\nNous pouvons maintenant passer à la construction du dictionnaire.\n\n```python\ndictionary_for_count = {} # Notice the dictionary has the same {} sets have\nfor value in set_of_values:\n  dictionary_for_count[value] = list_of_values.count(value)\nprint(dictionary_for_count)\n```\n\nMaintenant tu peux continuer et trouver le numéro le plus utilisé. Lequel est-ce ?\n\n```hidden\nClick to reveal|||text|||Clique pour avoir une réponse.|||0|||\n15\n```\n\n#### Créer, modifier et manipuler des sets.\n\nVoyons maintenant comment créer, combiner et modifier des sets. Pour ce faire, nous allons consulter les ressources suivantes.\n\n```resource\nhttps://www.w3schools.com/python/python_sets.asp\n# W3Schools - Sets\n```\n\n```resource\nhttps://www.youtube.com/watch?v=sBvaPopWOmQ\n# Explication des sets en vidéo\n```\n\n### Challenge\n\nCréez une copie du notebook dont le lien est indiqué ici et remplissez les missions qu'il contient, qui sont, comme tu le devines sans doute, toutes sur le sujet : [Python 2.7 - Les sets](https://colab.research.google.com/drive/16yXih8Fm7NTh2U-fkLFDrNEKfmX1lyPu?usp=sharing)\n\nUne fois que tu as terminé, postes un lien vers ton notebook comme solution de validation, n'oublies pas de le partager pour que tous ceux qui ont le lien puissent le lire.\n\n#### Critères de validation\n\nLe notebook est partagé pour que toute personne ayant le lien puisse le lire.\nLes exercices ont été correctement réalisés"
+    },
+    {
+      "id": 16947,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Dans ce [notebook](https://drive.google.com/file/d/1lmku7xGXTpfjDVN_vSuleaFEKfxcBz0E/view?usp=sharing), tu trouveras une solution à ce challenge Ce n'est pas la seule possible mais elle fonctionne !"
+    }
+  ]
+}

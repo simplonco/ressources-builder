@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:16:41+01:00",
+  "locale": "fr",
+  "quest_id": 2405,
+  "revision": {
+    "id": 15405,
+    "state": "published",
+    "title": "2.3 Python - Introduction aux listes",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18690,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction \n\nEn python, les **Listes** sont un type d'objet très utilisés, comme les différents types d'objets que tu connais déjà.\nLes listes ont donc leurs propres spécificités, également leurs propres méthodes.\n\n### Objectifs\n\n✅ Se familiariser avec les listes en Python.\n✅ Réaliser des exercices introductifs pour comprendre les bases des listes.\n✅ Préparer le terrain pour une utilisation plus avancée des listes dans les quêtes suivantes.\n\n### Sommaire\n\n### Méthodes de `list`\n\nTu vas te contenter ici d'exécuter des cellules de codes et expliquer ce qu'il se passe en répondant aux questions à l'écrit.\nPour ce faire, tu vas devoir t'aider de la documentation que tu peux trouver sur internet.\n\nComme tu le verras, tu vas devoir trouver des informations sur le fonctionnement de:\n\n* **enumerate**\\*\\*()\\*\\*\n* **range()**\n* **.append()**\n* **del**\n* **random.randint**\n* **.insert()**\n* **\"\".join()**\n* **.split()**\n\nCes étapes de recherches sont très importantes pour ta progression.\nUne fois que tu seras à l'aise avec les recherches sur internet, tu te rendras compte que tu peux te débloquer tout seul.\nEvidemment, c'est un point qui se travaille, et ton formateur est aussi là pour t'aider.\nIl s'agit en tout cas d'une **softskill** très redoutable. Plus tu seras à l'aise avec les recherches sur internet, moins tu seras stressé à l'idée d'être bloqué sur une question. Il est très important de développer ça dès le début de la formation. C'est un travail de tous les jours. Notre objectif, tout comme le tien, c'est que tu sois autonome sur ce point avant d'arriver sur le marché de l'emploi.\n\n### Challenge\n\nDans ce challenge tu vas t'entraîner à comprendre comment fonctionne les listes.\nCrée une copie du notebook ci-après et réalise les missions qui s'y trouvent : [Python 2.3 - List Introduction](https://colab.research.google.com/drive/1WTXf1PDhyruIKCpqZedTYOG3vjekBBMx)\n\nUne fois réalisé, poste le lien vers ton notebook en commentaire pour validation, sans oublier de le rendre accessible en lecture pour toute personne disposant du lien.\n\n#### Critères de validation\n\n* Le notebook est accessible en lecture par toute personne disposant du lien\n* Les exercices ont été correctement codés"
+    },
+    {
+      "id": 16941,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Tu trouveras dans ce [notebook](https://drive.google.com/file/d/1K9xS4AJCGMB2_NS1ImjWPvdjoQB-eeVZ/view?usp=sharing) une correction possible au challenge. Ce n'est pas la seule qui existe, mais elle fonctionne !"
+    }
+  ]
+}

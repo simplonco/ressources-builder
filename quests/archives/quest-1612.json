@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:17:15+01:00",
+  "locale": "fr",
+  "quest_id": 1612,
+  "revision": {
+    "id": 12200,
+    "state": "published",
+    "title": "3.7 Python - Exception handling",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 12103,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nNous allons apprendre à gérer les cas d'erreurs avec Python. Car des erreurs, nous en avons souvent, et il est temps de s'en occuper.\n\n\n\n### Objectifs\n\n✅ Correctement lire les erreurs produites par Python\n✅ Gérer ces erreurs dans notre code\n\n### Sommaire\n\n### Connaissances théoriques\n\n#### Lire les codes erreurs\n\nQuand on commence à coder, on a souvent peur de créer des erreurs, des bugs. Pourtant, ca fait partie du métier. Personne n'écrit un script sans faire aucune erreur. Avec le temps et l'expérience, on en fait moins, mais on en fait quand même. L'important n'est pas de faire un code parfait du premier coup. L'important est plutôt de savoir lire les codes erreurs pour les corriger... ou les anticiper !\n\nDemandons à python un premier calcul : 12 divisé par 0. J'obtiens une erreur :\n\n![ ](https://storage.googleapis.com/quest_editor_uploads/FBQvPF0kKBZnXuPSvjkb7giOJqyY0d3v.png)\n\nTout d'abord, dédramatisons. J'ai fait une erreur, mais ce n'est pas grave. Mon ordinateur ne brûle pas et je n'ai rien cassé. C'est juste une erreur.\nEnsuite, lisons cette erreur. Python nous donne des indications sur cette erreur :\n\n* la position de l'erreur dans mon code, ici en ligne 3. Evidemment notre script est tout petit. Mais dans les grands codes, c'est une information importante.\n* le code erreur `ZeroDivisionError`, accompagné d'une explication sur l'erreur. Ici, le message est très clair : j'ai fait une division par zéro.\n* Enfin, Google Colab est gentil : il met directement une recherche de cette erreur sur Stack Overflow pour voir si d'autres personnes ont eu le même problème, et comment ils l'ont résolu.\n\n```alert-info\nStack Overflow est le forum internet qui fait référence pour les langages de développement. **Attention, c'est un forum participatif. Certaines solutions ne sont donc pas bonnes...**\nLe principe est que quelqu'un pose une question sur une erreur, et les autres répondent. Ca parait évident, mais autant le préciser : **le code du premier message ne fonctionne jamais** ! En effet, puisque la personne a une erreur. Il faut donc regarder si on a la même erreur que cette personne, et regarder les solutions dans les messages en dessous.\n```\n\n#### Exceptions handling\n\nIl s'agit maintenant de gérer ces erreurs via des exceptions.\n\nPour cela, tu pourrais le faire à la main, en vérifiant que `x` est différent de zéro :\n\n```python\nx = 0\nprint(\"hello\")\nif x != 0:\n  print(12 / x)\nelse:\n  pass\n```\n\nMais il est plus propre d'attraper l'exception au vol. Ici, nous indiquons à Python \"*Essaye d'exécuter ce code, et s'il y a une erreur, va dans l'exception*\" :\n\n```python\nx = 0\nprint(\"hello\")\n\ntry:\n  print(12 / x)\nexcept :\n  print(\"warning, you are trying to divide by 0\")\n```\n\nSeulement, Python va attraper toutes les erreurs. Ca peut masquer d'autres types d'erreurs. Nous pouvons donc les gérer par code erreur :\n\n```python\nx = 0\n\ntry:\n  print(12/x)\nexcept ZeroDivisionError:\n  print(\"warning, you're trying to divide by 0\")\n```\n\n```terminal\n>>> warning, you're trying to divide by 0\n```\n\nMon erreur a bien été prise en compte !\nEt si j'ai un autre cas d'erreur ? Alors j'aurai quand même une erreur.\n\n![ ](https://storage.googleapis.com/quest_editor_uploads/TDDyXoJGvd4ZDXvY7ixkP4cNd56Um9XB.png)\n\n```resource\nhttps://www.w3schools.com/python/python_try_except.asp\n# Try except examples\n```\n\n### Quiz\n![ ](https://storage.googleapis.com/quest_editor_uploads/4QN34OMDpp0NLwBG3J36dPa9x7cO7j5n.png)\n\n```quiz\nfalse|||true|||false\n# Sur l'image ci-dessus provenant de Stack Overflow, où se trouve la solution ?\n[] En bleu\n[] En vert\n[x] En rouge\n```\n\n### Challenge\n\nOuvre [4.4 Python - Exception handling](https://colab.research.google.com/drive/1lmtHscIAJBP2c5vytp1J_S1gtOXLLqZX?usp=sharing), fais une copie, et essaye de corriger toutes les erreurs grâce à la gestion d'exceptions.\n\n#### Critères de validation\n\n* Le fichier en lien est consultable pour toute personne disposant du lien\n* Toutes les missions ont été réalisées"
+    },
+    {
+      "id": 12104,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/1azvb3HvIoW1fsI4ljuoitoRtpv_JnAjy?usp=sharing)"
+    }
+  ]
+}

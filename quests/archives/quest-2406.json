@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:16:45+01:00",
+  "locale": "fr",
+  "quest_id": 2406,
+  "revision": {
+    "id": 10406,
+    "state": "published",
+    "title": "2.5 Python - Dictionaries Introduction",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 10309,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nEn python, les **Dictionnaires** sont un type d'objet très utilisés, comme les différents types d'objets que tu connais déjà.\nLes dictionnaires ont donc leur propres spécificités, également leurs propres méthodes.\n\n### Objectifs\n✅ Se familiariser avec les dictionnaires en Python.\n✅ Réaliser des exercices introductifs pour comprendre les bases des dictionnaires.\n✅ Préparer le terrain pour une utilisation plus avancée des dictionnaires dans les quêtes suivantes.\n\n### Sommaire\n\n### Méthodes de dictionnaire\nTu vas te contenter ici d'exécuter des cellules de codes et expliquer ce qu'il se passe en répondant aux questions à l'écrit.\nPour ce faire, tu vas devoir t'aider de la documentation que tu peux trouver sur internet.\n\nComme tu le verras, tu vas devoir trouver des informations sur le fonctionnement de:\n\n* **.keys()**\n* **.values()**\n* **.items()**\n* **boucles imbriquées**\n\n### Challenge\n\nDans ce challenge tu vas t'entraîner à comprendre comment fonctionne les listes.\nCrée une copie du notebook ci-après et réalise les missions qui s'y trouve : [Python 2.5 - Dictionaries Introduction](https://colab.research.google.com/drive/1D9KMQ9GsCls5oZBZRK6MZfeE5PNxfTKE?usp=sharing)\n\nUne fois réalisé, poste le lien vers ton notebook en commentaire pour validation, sans oublier de le rendre accessible en lecture pour toute personne disposant du lien.\n\n#### Critères de validation\n\n* Le notebook est accessible en lecture pour toutes personnes disposant du lien\n* Les exercices ont été correctement codés\n\n==$==\nTu trouveras dans ce [notebook](https://colab.research.google.com/drive/1gCGMZP00fFK9f9ciSjX_nYJy1vCr0vzH?usp=sharing) une correction possible au challenge. Ce n'est pas la seule qui existe, mais elle fonctionne !"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:16:57+01:00",
+  "locale": "fr",
+  "quest_id": 1620,
+  "revision": {
+    "id": 8784,
+    "state": "published",
+    "title": "3.3 Python - Functions - Helping Statisticians - Part 2",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 8696,
+      "chapter_type": "content",
+      "title": null,
+      "content": "```alert-warning\nMerci de terminer la quête précédente en premier !\n```\n\n```quests\n1473\n```\n\nTes collègues sont impressionnés ! Tu as gagné leur confiance. Du coup ils te donnent encore plus travail. Les choses sérieuses commencent 🤓\n\n### Challenge\n\n```alert-warning\nDans cette quête, nous te demandons généralement de *retourner* des résultats. Tu dois donc utiliser `return` et non `print`. À moins, bien sûr, que la fonction doive *afficher* des choses... N'hésite pas à revenir à l'explication dans la quête précédente si besoin.\n```\n\nDans ce challenge tu vas devoir réaliser toutes les missions contenues dans le notebook suivant : [Notebook Au secours des statisticiens - Partie 2 ](https://colab.research.google.com/drive/1FfOiH6_2YubAy2Vsise4fv_hf4rYL3FE?usp=sharing)\n\nComme d'habitude, crée une copie du notebook et réalise les missions indiquées.\n\nEnsuite poste en commentaire le lien vers ton notebook sur Google Colaboratory en lecture.\n\n![](https://pbs.twimg.com/media/CWso4KeW4AAoRu6.png)\n\n### Critères de validation\n- Le fichier en lien est correctement partagé\n- Toutes les missions sont codées correctement et testées avec au moins deux entrées\n\n==$==\nUne solution [ici](https://colab.research.google.com/drive/1UHb-qiIPvvQuxWpipfp55k7yV0upQb5g?usp=sharing)"
+    }
+  ]
+}

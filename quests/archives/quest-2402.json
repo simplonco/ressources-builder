@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:16:30+01:00",
+  "locale": "fr",
+  "quest_id": 2402,
+  "revision": {
+    "id": 15144,
+    "state": "published",
+    "title": "2.1 Python Comment on the code, debugging...",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18424,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nAu cours de cette quête, tu exploreras une pratique essentielle dans le domaine de la programmation, qui consiste à documenter ton code. Peu importe le langage de programmation que tu utilises, cette compétence reste fondamentale. Pourquoi est-ce si important ? Il existe plusieurs raisons cruciales à cela. Nous allons les découvrir tout au long de cette quête.\n\n### Objectifs\n\n✅ Comprendre l'importance de commenter son code.\n✅ Savoir expliquer clairement son code pour les autres développeurs.\n✅ Maîtriser l'art du \"chaining\" en Python, c'est-à-dire l'enchaînement de méthodes sur un même objet.\n✅ Être capable de résoudre des exercices pratiques en utilisant ces compétences.\n\n\n### Sommaire\n\n\n\n### Commenter son code\n\nDans tout langage de programmation, il revêt une grande importance d'expliquer ton code. Pourquoi ? Il existe plusieurs raisons à cela :\n\n* La première raison, c'est d'aider les autres personnes qui vont examiner ton code à avoir une meilleure compréhension de ce qui se passe dans ton code, ainsi que de ton raisonnement.\n\nEn effet, nous parlons d'un langage de programmation. Chacun assimile l'apprentissage d'un nouveau langage à sa manière, et cela implique d'acquérir les compétences nécessaires pour comprendre ce que l'on apprend dans ce domaine en tant qu'apprenant. \n\nCe qui est particulièrement fascinant, c'est que chaque individu peut avoir une approche logique différente. Il est étonnant de constater que même certains de tes camarades, avec qui tu te sens particulièrement connecté, peuvent avoir une logique très différente de la tienne lorsqu'il s'agit de coder. \n\nIl n'y a rien de mal à cela. Au contraire, en partageant et en commentant ton code, tu offres aux autres la possibilité de mieux te comprendre. Cela permet à chacun de comprendre ta démarche en matière de programmation, ce qui peut parfois servir d'inspiration pour les autres.\n\n* Aussi, lorsque tu travailles en groupe, tes camarades n'ont pas forcément le temps ou l'envie de passer du temps à déchiffrer ton code. Pour le bien de tous, il est préférable de commenter ton code, ça permet d'aller à l'essentiel plus rapidement.\n\n* Enfin, une autre raison : fais-le pour toi ! Bien que tu aies codé toi-même ce bout de code, il est très probable que lorsque tu reviendras dessus dans quelques mois, tu n'y comprennes plus rien... Et c'est normal, car depuis, tu as bien évolué aussi...\n\n### Chaining\n\nEn Python, il est courant de faire ce qu'on appelle du ... chaining.\nMais de quoi s'agit-il exactement ?\nIl s'agit d'enchaîner les méthodes les unes après les autres sur un même objet, pour arriver à un résultat souhaité.\nPrenons un exemple:\n\n```python\n# Voici ci-dessous une liste. Chaque élément représente un mot. On aimerait que chacun des mots commencent par une majuscule.\nsong = ['tsamina','mina','eh','eh','Waka','Waka','hee','he','tsamina','mina','zangalewa','this','time','for','africa']\n\n# On fait du chaining et on attribue le résultat à la variable result.\nresult = \" \".join(song).title().split()\nprint(result)\n\n> ['Tsamina',\n 'Mina',\n 'Eh',\n 'Eh',\n 'Waka',\n 'Waka',\n 'Hee',\n 'He',\n 'Tsamina',\n 'Mina',\n 'Zangalewa',\n 'This',\n 'Time',\n 'For',\n 'Africa']\n```\n\nCi dessus, on a enchaîné les méthodes les unes après les autres, pour arriver au résultat souhaité.\nA chaque fois qu'il y a une méthode qui est utilisée, l'objet est modifié:\n\n* La première méthode **.join()** permet de joindre les éléments en une seule chaîne de caractères\n* La deuxième méthode **.title()** permet de mettre la première lettre de chaque mot en majuscule.\n* La troisième méthode **.split()** permet d'ordonner la chaîne de caractères en liste. Si on indique rien entre parenthèses, chaque espace fera office de séparateur.\n\nOn se retrouve donc avec une liste, dont chaque élément ont été modifiés.\n\n### Challenge\n\nDans ce challenge tu vas t'entraîner à commenter ton code, faire du chaining, et bien d'autres choses...\n\nCrée une copie du notebook ci-après et réalise les missions qui s'y trouve : [Python 2.1 Comment on the code, debugging...](https://colab.research.google.com/drive/1V28NOEYd_utg1tCudE88zUvDjO0F3IhZ?usp=sharing)\n\nUne fois réalisé, poste le lien vers ton notebook en commentaire pour validation, sans oublier de le rendre accessible en lecture pour toute personne disposant du lien.\n\n#### Critères de validation\n\n* Le notebook est accessible en lecture pour toutes personnes disposant du lien\n* Les exercices ont été correctement résolus"
+    },
+    {
+      "id": 18425,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "# Proposition de solution\nDans ce [notebook](https://colab.research.google.com/drive/18BY2FHqbSypzNfXiG9KWM3Pbbg9T_8G1), tu trouveras une solution au challenge. Ce n'est pas la seule possible, mais elle fonctionne !"
+    }
+  ]
+}

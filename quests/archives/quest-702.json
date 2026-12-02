@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:16:49+01:00",
+  "locale": "fr",
+  "quest_id": 702,
+  "revision": {
+    "id": 14313,
+    "state": "published",
+    "title": "2.6 Python - Tuples",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 12308,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nUn tuple en programmation est une suite de variables alignées dans une boite. Il s'agit d'une variable très... \"attend une minute, j'ai un sentiment de déjà vu là. On dirai exactement l'intro de la quête sur les listes\". \nEt oui ta mémoire RAM fonctionne bien, les listes et les tuples sont comme de faux jumeaux, avec une particularité qui se résumé en un mot (à caser au scrabble en mot compte triple et lettre compte double) : immutabilité.\n\n![](https://i.ytimg.com/vi/p9ppfvHv2Us/maxresdefault.jpg)\n### Objectifs\n✅ Comprendre la notion d'immuabilité (immutability in english)\n✅ Manipuler des tuples\n\n### Sommaire\n\n### Immuable ou not immuable, tel est la question\n\n![](https://miro.medium.com/max/1316/1*uFlTNY4W3czywyU18zxl8w.png)\n\nUne variable (ou objet) est immuable si on ne peut pas le modifier après sa création. Il faut recréer un autre objet pour cela, ou stocker la modification dans une nouvelle variable. On appelle parfois ces variables des **constantes**.\n\nTu ne l'as peut-être pas remarqué, mais contrairement aux variables immuables (voir celles qui sont cochées dans l'image ci-dessus) les listes et les dictionnaires sont mutables. C'est à dire qu'on peut remplacer un élément par un autre.\n\n```python\n>>> liste = ['a', 'b', 'c']\n>>> liste[1] # On accède au deuxième élément de la liste\n'b'\n>>> liste[2] # Troisième élément\n'c'\n>>> liste[1] = 'B' # On remplace 'b' par 'B'\n>>> liste\n['a', 'B', 'c']\n\n```\n\nOn ne peut faire ça que parce que les variables de type **list** sont mutables.\n\nIl est parfois utile d'avoir des variables immuables. Par exemple, des ingénieurs aéronautiques qui travaillent sur le programme d'un nouveau moteur d'avion ne voudraient pas que la valeur de [Pi](http://recordsdumonde.fr/record-de-memorisation-du-nombre-pi/) soit modifiée par erreur durant l'exécution. L'immutabilité garantie qu'elle ne peut pas l'être.\n\nUn objet immuable permet parfois d'améliorer les performances d'un programme, ce qui est intéressant quand on doit effectuer un calcul sur une grande quantité de données.\n\nOn peut donc dire que l'immutabilité est un pattern... ou un anti pattern, en fonction de ton obédience.\n\n```resource\nhttps://www.developpez.net/forums/d881739/java/general-java/langage/c-quoi-objet-immutable/\n# C'est quoi objet immuable? - developpez.com\n```\n\n### Les tuples\n\nLes tuples ne sont rien d'autres que le pendant **immuable** des listes qui elles sont mutables. C'est donc une structure de données permettant de regrouper des données dans une boîte.\n\nElles permettent d'effectuer certaines choses comme sur une liste. On peut les parcourir, accéder à un élément, effectuer des calculs (par exemple additionner tous les nombres)...\n\n![](https://d2h0cx97tjks2p.cloudfront.net/blogs/wp-content/uploads/sites/2/2017/12/Python-Tuple-Functions-01.jpg)\n\nUn dictionnaire s'écrit avec des accolades {dictionnaire}, une liste avec des crochets [liste], un tuple avec des parenthèses (tuple). La notion de dimension fonctionne aussi avec les tuples.\n\nUne dernière chose. Je t'ai menti, ou plutôt j'ai pas été complètement exact. Les tuples en Python ne sont pas complètement immuables. Pour en savoir plus voir les ressources.\n\n```resource\nhttps://inventwithpython.com/blog/2018/02/05/python-tuples-are-immutable-except-when-theyre-mutable/\n# Python Tuples are Immutable, Except When They're Mutable\n```\n\n```resource\nhttps://python.developpez.com/cours/DiveIntoPython/php/frdiveintopython/native_data_types/tuples.php\n# Présentation des tuples - developpez.com\n```\n\n```resource\nhttps://www.w3schools.com/python/python_tuples.asp\n# Python  Tuples - W3school\n```\n\n```resource\nhttps://www.youtube.com/watch?v=5qQQ3yzbKp8\n# Programming Terms: Mutable vs Immutable\n```\n\n```resource\nhttps://www.youtube.com/watch?v=p9ppfvHv2Us\n# Immutable vs Mutable Objects in Python\n```\n\n### Challenge\n\n\n\n![](http://giphygifs.s3.amazonaws.com/media/13HgwGsXF0aiGY/giphy.gif)\n\nDans ce challenge tu vas t'entraîner à la manipulation de tuples.\n\nCrée une copie du notebook ci-après et réalise les missions qui s'y trouve : [2.6 Python - Tuples](https://colab.research.google.com/drive/1i94EVuT_QRquwJUeOOehyq3ENOX6-FBU?usp=sharing)\n\nUne fois réalisé, poste le lien vers ton notebook en commentaire pour validation, sans oublier de le rendre accessible en lecture pour toute personne disposant du lien.\n\n#### Critères de validation\n\n* Le notebook est accessible en lecture pour toutes personnes disposant du lien\n* Les exercices ont été correctement codés"
+    },
+    {
+      "id": 16946,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://drive.google.com/file/d/1QhTZ9AKuwwPUA411kIEmQL9D7x3Bpx-A/view?usp=sharing)"
+    }
+  ]
+}

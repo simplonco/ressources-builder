@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:17:06+01:00",
+  "locale": "fr",
+  "quest_id": 725,
+  "revision": {
+    "id": 8185,
+    "state": "published",
+    "title": "3.6 Python - Methods",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 8101,
+      "chapter_type": "content",
+      "title": null,
+      "content": "En tant que Data Analyst tu as comme objectif de construire des programmes, d'analyser des datas et d'aider et conseiller les décideurs. Pour y arriver tu as besoin des bons outils. En particulier tu as besoin de fonctions et de méthodes. Dans cette quête tu vas te construire ta caisse à outils perso 🛠\n\n![](https://www.univ-brest.fr/digitalAssets/39/39577_boite-a-outils-INTERREG.gif)\n#### Objectifs\n- Comprendre l'importance de parcourir la documentation\n- Se faire une liste de fonctions et de méthodes\n\n### Documentation et boîte à outils\n\n![](https://1.bp.blogspot.com/-HqOBVR85cAc/WdfAs3j4K1I/AAAAAAAAfT4/tEaZ4KkTvK0gEWChFA3V4D9NmnF4ZxbPgCLcBGAs/s1600/Python-functions.png)\n\nQuand on programme, on utilise des fonctions déjà existantes, tel que **print**. Ces fonctions sont très pratiques. En effet non seulement elles nous évitent de réinventer la roue à chaque fois, mais en plus elles sont codé avec un niveau d'optimisation important.\n\nMême si il est fastidieux de lire certaines docs, le faire permet de trouver des fonctions qui nous seront utiles maintenant, ou plus tard, quand nous rencontrerons certains problèmes algorithmiques particuliers. Et puisque tu n'auras pas besoin de tout ce qu'il y a dans la doc (en effet il y a des milliers de fonctions !), tu dois sélectionner ce qui te seras utile. **Un bon ouvrier n'est pas celui qui a le plus d'outils, mais celui qui sait le mieux les utiliser.**\n\nComme tu le sais, une fonction s'écrit de cette manière : **maFonction(paramètre)**, comme print, len, type ou help. Une méthode est en fait une fonction d'une variable. Elle s'écrit comme ça : **variable.méthode()**, comme chaineDeCaractère.lower(), ou maListe.append(). Les méthodes dépendent de la variable. \n\nHeureusement pour nous, nos amis geeks ont déjà fait le travail en recensant des fonctions utiles. Les liens ci-dessous vont t'en donner un aperçu.\n\n```resource\nhttps://www.youtube.com/watch?v=4d1OAAvpNL4\n# # Python useful Modules and Functions\n```\n\n```resource\nhttps://medium.com/@robertbracco1/most-common-python-functions-aafdc01b71ef\n# Most Common Python Functions\n```\n\n```resource\nhttps://www.w3schools.com/python/python_reference.asp\n# Python  Reference\n```\n\n## Challenge\n### Crée ta caisse à outils\n\nDans ce challenge tu vas devoir te créer une boîte à outils. Comment ça ? Crée toi un notebook sur colab que tu nommeras : [Prénom Nom - Boîte à outils].\n\nParcours les ressources de l'étape précédente, utilise la fonction **help** sur tes variables, ou cherche sur le web, dans le but de trouver 10 fonctions ou/et méthodes.\n\nDans 10 cellules code, tu mettras en commentaire le nom de la fonction ou méthode que tu as sélectionnée, et tu feras une brève démonstration de son fonctionnement.\n\n![](https://i.ytimg.com/vi/NmVSfgx5Y78/hqdefault.jpg)\n\nUne fois réalisé, poste le lien vers ton notebook en commentaire pour validation, sans oublier de le rendre accessible en lecture pour toute personne disposant du lien.\n\n### Critères de validation\n- Le notebook est accessible en lecture pour toutes personnes disposant du lien\n\n- Il y a 10 cellules code\n\n- Chaque cellule contient une fonction ou une méthode, et du code illustre son fonctionnement\n\n==$==\nUne solution [ici](https://colab.research.google.com/drive/1slMjogo2eX6AHTQFiSG8LdHQoG9nvUKl?usp=sharing)"
+    }
+  ]
+}

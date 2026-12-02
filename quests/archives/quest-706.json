@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-01T19:17:01+01:00",
+  "locale": "fr",
+  "quest_id": 706,
+  "revision": {
+    "id": 9416,
+    "state": "published",
+    "title": "3.4 Python - Functions - Helping Statisticians - Part 3",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 9322,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introductions\n\nTes collègues sont impressionnés ! Tu as gagné leur confiance. Du coup ils te donnent encore plus de travail. Les choses vraiment sérieuses commencent !\n\n![](https://i.pinimg.com/236x/a8/bc/02/a8bc02b7c4dfa726b93de8af1db082af.jpg)\n### Objectifs\n\n✅ Réviser les maths\n✅ Maîtriser l'algorithmie Python\n\n### Sommaire\n\n### Réviser les maths\n\n![](https://www.tes.com/tesv2/files/news-inline/media_large-7444.mathsjokes.jpg)\n\nLes mathématiques sont un outil indispensable à tout bon Data Analyst. Tu pourras bientôt quitter les règles arbitraires qui mènent à des objectifs arbitraires : utiliser des outils mathématiques pour manipuler des données permettent de mieux les comprendre !\n\nCes ressources peuvent t'aider à réviser. Elles ne sont pas indispensables pour réaliser le challenge.\n\n\n```resource\nhttps://www.youtube.com/watch?v=uIx2xvdwIIo&t=136s\n# Pourquoi vous gagnez moins que le salaire moyen ?\n```\n\n```resource\nhttps://www.youtube.com/watch?v=4dhm2QAA2x4\n# Le théorème central limite\n```\n\n\n\n\n### Challenge\n\nDans ce challenge tu vas devoir réaliser toutes les missions contenues dans le notebook suivant : [3.4 Python - Functions - Helping Statisticians - Part 3](https://colab.research.google.com/drive/11Cj8inhaGa7eadKatgHaNVtfToQEkt9v?usp=sharing)\n\nCrée, comme d'habitude, une copie du notebook et réaliser les missions indiquées.\n\nEnsuite poste en commentaire le lien vers ton notebook sur Google Colaboratory en lecture.\n\n\n#### Critères de validation\n\n* Le fichier en lien est consultable et en lecture\n* Toutes les missions sont codées correctement et testées\n\n==$==\n\nUne solution [ici](https://colab.research.google.com/drive/1ESCsmq9xaV9icoRCDAF_kstspWnxTlK6?usp=sharing)"
+    }
+  ]
+}
