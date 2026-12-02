@@ -602,6 +602,38 @@ Garder les critères qui aident l'apprenant à **vérifier lui-même** son trava
 
 Ne pas appliquer le remplacement `quête` → `ressource` à ces phrases : elles doivent disparaître, pas devenir « soumets ton lien à la ressource ».
 
+### Invites de console (`>>>`)
+
+Les sources copient souvent des exemples depuis la console Python : lignes préfixées par `>>>` (ou `...`), résultats écrits comme du code, parfois dans un bloc ` ```shell ` / ` ```text ` séparé qui commence lui aussi par `>>>`. Dans un bloc ` ```python `, ces chevrons s'affichent comme un opérateur et le code copié provoque une `SyntaxError`.
+
+Réécrire chaque bloc pour qu'il soit copiable et exécutable tel quel :
+
+- retirer les invites `>>>` et `...` ;
+- mettre chaque résultat en commentaire, juste sous la ligne qui le produit (`# ['a', 'B', 'c']`, `# TypeError: …`) ; fusionner les blocs de sortie séparés dans le bloc de code ;
+- une expression seule (`liste[1]`) n'affiche rien hors de la console : l'entourer de `print(...)` ;
+- écrire le résultat tel que Python l'affiche réellement (`print("monjour")` affiche `monjour`, sans guillemets ; les listes s'affichent avec des apostrophes) ;
+- pour les valeurs qui changent à chaque exécution (`id()`, nombres aléatoires), ajouter « (le nombre sera différent chez toi) ».
+
+Exécuter chaque bloc réécrit (avec les définitions qui le précèdent dans la page) et vérifier que les commentaires correspondent à la sortie réelle.
+
+Avant :
+````
+```python
+>>> liste = ['a', 'b', 'c']
+>>> liste[1]
+'b'
+```
+````
+
+Après :
+````
+```python
+liste = ['a', 'b', 'c']
+print(liste[1])
+# b
+```
+````
+
 ### Retours à la ligne
 
 Jekyll (kramdown) n'affiche pas les retours à la ligne simples : deux lignes de texte qui se suivent sont fusionnées en un seul paragraphe. La plateforme d'origine, elle, affichait chaque ligne séparément.
@@ -883,6 +915,28 @@ grep(pattern="\"id\": *{{quest_id}},", path=".", include="registry.jsonl")
 ```
 Extraire le champ `site_url` de la ligne JSON retournée.
 Si la quest cible n'est pas dans le registre, avertir l'utilisateur et lui demander quoi faire.
+
+Exception : si le bloc `quests` sert à imposer la ressource précédente (voir « Pré-requis » ci-dessous), il devient la section `## Pré-requis`, pas un lien isolé.
+
+### Pré-requis (ressources d'une suite)
+
+Les ressources se font en autonomie : on ne bloque pas l'apprenant, on lui indique ce qu'il doit avoir fait avant. Ne jamais garder de message du type « Merci de terminer la quête précédente en premier ! » (souvent un ` ```alert-warning ` suivi d'un bloc ` ```quests `).
+
+Quand la ressource fait partie d'une suite numérotée (ex : « 3.3 Python - … », « JS Basics 06 - … ») ou que la source impose une ressource précédente, ajouter une section `## Pré-requis` avec **un seul lien, vers la ressource précédente** de la suite :
+
+```markdown
+## Pré-requis
+
+Avoir validé la ressource suivante :
+
+[Voir la ressource "{{TITRE_PRECEDENT}}"](https://simplonco.github.io/{{SLUG_PRECEDENT}}/)
+```
+
+- **Place** : juste après la section `## Objectifs`, avant le titre `##` suivant. Sans section Objectifs, en tête de page, juste après le front matter.
+- **Ordre de la suite** : suivre la numérotation des titres. Quand deux ressources ont le même numéro, la version « Introduction » passe avant la version complète ; dans les autres cas, demander l'ordre à l'utilisateur.
+- **URL** : `site_url` de la ressource précédente dans `registry.jsonl`. Si elle n'est pas encore déployée, utiliser son URL GitHub Pages future (`https://simplonco.github.io/{{DOMAIN}}-{{SLUG}}/`) et signaler à l'utilisateur que le lien ne marchera qu'après son déploiement.
+- **Première ressource de la suite** : pas de section Pré-requis.
+- **Conversion de plusieurs quests d'une même suite** : relier chaque ressource à la précédente. Si la suite existe déjà en partie (ressources déployées), proposer d'ajouter aussi la section aux ressources existantes ; leur mise à jour en ligne est un nouveau push, à faire seulement avec l'accord de l'utilisateur.
 
 ### ressource
 
