@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T11:34:33+01:00",
+  "locale": "fr",
+  "quest_id": 1156,
+  "revision": {
+    "id": 15386,
+    "state": "published",
+    "title": "2.7 Pandas - Missing values automation",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18671,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Objectifs\n\n✅ Apprendre à automatiser le remplissage des valeurs manquantes\n\n\n### Sommaire \n\n### Automatisation\n\n\nPour cette quête, tu utiliseras l’algorithmie en Python (variables, boucles, conditions, fonctions) ainsi que les codes réalisés dans 2 anciennes quêtes de Pandas.\n\n```alert-warning\nAs-tu terminé ces quêtes ?\n```\n\n```quests\n1153, 1515\n```\nAucun nouveau concept ici : il s’agit de structurer et combiner tes connaissances, comme un jeu de construction. L’objectif final est d’obtenir un historique météo couvrant plusieurs années.\n\n![image](https://storage.googleapis.com/quest_editor_uploads/Rjs6vTvfRCMjPNLByt3w8jCvDPRd165p.jpg)\n\n**Création de fonctions**\nTu devras tout d'abord créer une fonction pour effectuer un certain nombre d'opérations génériques. Par exemple, si dans les quêtes précédentes, tu as écrit un script pour joindre deux DataFrames :\n\n```python\ndf2018 = pd.merge(left = df_main,\n                  right = df_opinion,\n                  left_on = 'DATE',\n                  right_on = \"date\",\n                  how = 'left')\n```\n\nTu peux créer une fonction dédiée :\n\n```python\ndef mergeDF(DF_left, DF_right):\n    dfnew = pd.merge(left = DF_left,\n                  right = DF_right,\n                  left_on = 'DATE',\n                  right_on = \"date\",\n                  how = 'left')\n    return dfnew\n```\n\nTu peux alors utiliser cette fonction sur les deux DataFrames :\n\n```python\ndf2018 = mergeDF(df_main , df_opinion)\n```\n\nTu peux faire de même pour le remplissage des valeurs manquantes, la création de nouvelles colonnes, etc...\n\n**Variables de sources**\n\nSouvent, les fichiers ont des règles de nommage \"logique\". Par exemple, nous avions les liens suivant pour les fichiers `.csv` de 2018 :\n\n```python\nlink_main = \"https://raw.githubusercontent.com/WildCodeSchool/data-training-resources/main/quests/weather_main_2018.csv\"\nlink_opinion = \"https://raw.githubusercontent.com/WildCodeSchool/data-training-resources/main/quests/weather_opinion_2018.csv\"\ndf_main = pd.read_csv(link_main)\ndf_opinion = pd.read_csv(link_opinion)\n```\n\nNous pourrions donc généraliser l'import du fichier avec une variable :\n\n```python\nyear = str(2018)\nlink_main = \"https://raw.githubusercontent.com/WildCodeSchool/data-training-resources/main/quests/weather_main_\" + year + \".csv\"\nlink_opinion = \"https://raw.githubusercontent.com/WildCodeSchool/data-training-resources/main/quests/weather_opinion_\" + year + \".csv\"\ndf_main = pd.read_csv(link_main)\ndf_opinion = pd.read_csv(link_opinion)\n```\n\n**Boucles**\n\nDans cette quête l'objectif est d'obtenir un historique  de plusieurs années de météo. Par conséquent, créer des fonctions nous permettra plus facilement d'utiliser une boucle et de gagner du temps.\n\n```python\n# Initiate an empty DataFrame\ndftotal = pd.DataFrame()\n\nfor var_year in range(2017, 2019):\n    # Collect both DataFrames each year\n    year = str(var_year)\n    link_main = \"https://raw.githubusercontent.com/WildCodeSchool/data-training-resources/main/quests/weather_main_\" + year + \".csv\"\n    link_opinion = \"https://raw.githubusercontent.com/WildCodeSchool/data-training-resources/main/quests/weather_opinion_\" + year + \".csv\"\n    df_main = pd.read_csv(link_main)\n    df_opinion = pd.read_csv(link_opinion)\n\n    # Apply your merge, cleaning and fillna function on the current year\n    df_year = mergeDF(df_main , df_opinion)\n\n    # Concat with the global DF\n    dftotal = pd.concat([dftotal , df_year])\n```\n\n\n\n### Challenge\n\nDans ce défi, tu devras accomplir une nouvelle série de missions pour apprendre à utiliser les pandas.\n\nCrée [une copie de ce notebook](https://colab.research.google.com/drive/1rwCjXKNgII_STBXgso5X1WsrS5xlmBDC?usp=sharing) et relève le défi.\n\nPuis publie le lien vers ton notebook comme solution ; partage-le avec les autorisations de lecture.\n\n### Critères de validation\n- Le fichier lié peut être lu par toute personne disposant du lien\n\n- Toutes les missions ont été effectuées"
+    },
+    {
+      "id": 18672,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/1x5hz5uhLWB7Put_ZOb11AZwFUTI24P59?usp=sharing)"
+    }
+  ]
+}

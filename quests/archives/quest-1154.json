@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T11:34:18+01:00",
+  "locale": "fr",
+  "quest_id": 1154,
+  "revision": {
+    "id": 10770,
+    "state": "published",
+    "title": "2.3 Pandas - Pivot tables",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 10671,
+      "chapter_type": "content",
+      "title": null,
+      "content": "Vous vous souvenez des tableaux croisés dynamiques d'Excel ? Vous pouvez faire la même chose avec Pandas !\n\n![source : Excelcampus](https://www.excelcampus.com/wp-content/uploads/2014/12/PivotTablesAreaDiagramforExcel.png)\n\n### Objectifs\n\n* Apprenez à utiliser les tableaux croisés dynamiques dans Pandas.\n\n![image](https://storage.googleapis.com/quest_editor_uploads/negIJgkHaVP2ZiQbq2qWGDQcKbS2lTrl.jpg)\n\n### Pivot tables\n\nChaque objet pandas hérite (vous vous souvenez de la POO ?) d'une méthode appelée `.pivot_table()`.\n\n```python\ndf_weather.pivot_table(columns= 'OPINION',  # columns\n                       index = 'MONTH',     # rows\n                       values = 'MAX_TEMPERATURE_C', # values\n                       aggfunc = 'mean', )  # aggregate function\n```\n\n```resource\nhttps://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.pivot_table.html\n# Official documentation about pivot tables\n```\n\n\n\n### Challenge\n\nDans ce challenge, vous devrez accomplir une nouvelle série de missions pour apprendre à utiliser les pandas.\n\nCréez une copie de [2.3 Pandas - Pivot tables](https://colab.research.google.com/drive/1FgTixD0dbkhdsKX8UNQ9IZ-luRvi4R7H)\n\nPubliez ensuite le lien vers votre bloc-notes Google Colaboratory en tant que solution ; partagez-le avec des droits de lecture.\n\n### Critères de validation\n\nLe fichier lié peut être lu par toute personne disposant du lien.\nToutes les missions ont été réalisées"
+    },
+    {
+      "id": 15126,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/1b3vsNTreGAhGzQkUkg1vZes2JMHFrvWn?usp=sharing)"
+    }
+  ]
+}

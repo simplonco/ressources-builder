@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T11:34:28+01:00",
+  "locale": "fr",
+  "quest_id": 800,
+  "revision": {
+    "id": 10772,
+    "state": "published",
+    "title": "2.6 Pandas - Explode",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 10673,
+      "chapter_type": "content",
+      "title": null,
+      "content": "De nouvelles missions pour notre Pandas 🐼 préféré ! On va corser un peu le truc.\n\n\n![](https://i.pinimg.com/originals/41/b0/ae/41b0ae39bf68fc8410e5e9011dc17317.jpg)\n#### Objectifs\n✅ Apprendre à utiliser la bibliothèque Pandas\n\n### Sommaire\n\n### Python 2, Python 3 et encodage de caractères\n\nEn décembre 2008, lorsque Python 3 est sorti, certaines personnes n'étaient pas contentes. Les programmes Python 2 n'étaient pas compatibles avec Python 3 !\nCher Wilder, depuis le début, vous ne connaissez que Python 3. Et c'est bien ainsi, la syntaxe est plus simple et mieux harmonisée. Mais parfois, certains datasets ont été travaillés avec python 2, et il faut savoir les manipuler correctement.\nEn python 2, nous devions spécifier systématiquement l'encodage des caractères. C'est pourquoi vous avez parfois des caractères `u`, c'est-à-dire `unicode`. Afin de pouvoir les transformer, vous pouvez simplement exécuter la fonction standard `eval()`.\n\n```python\ntext_variable = \"u'Hello'\"\neval(text_variable)\n>>> Hello\n```\n\n```python\nlist_variable = \"[u'Hello', u'Have a good day', u'Good morning']\"\neval(list_variable)\n>>> ['Hello', 'Have a good day', 'Good morning']\n```\n\n```python\n# What is the type of my initial variable ? A string.\ntype(list_variable)\n>>> str\n```\n\n```python\n# What is the type of my variable after \"eval()\" function ? A list.\ntype(eval(list_variable))\n>>> list\n```\n\n### Column exploding\n\n![image](https://storage.googleapis.com/quest_editor_uploads/vMFFvZMJgggNaxqen4uaqCs4LErfb3Pf.jpg)\n\nNous avons un DataFrame nommé `df`:\n\n|  | Fruit | Type |\n| --- | ----- | ---- |\n| 0 | `[1, 2, 3]` | Apple |\n| 1 | `[4, 5, 6]` | Peach |\n\nNous pouvons utiliser la fonction `explode()` sur une Serie contenant des listes:\n\n```python\ndf['Fruit'].explode()\n>>> 1\n>>> 2\n>>> 3\n>>> 4\n>>> 5\n>>> 6\n>>> Name: Fruit, dtype: object\n```\n\nOu bien l'utiliser sur le DataFrame complet. Il faut alors préciser la colonne à exploser:\n\n```python\ndf.explode('Fruit')\n```\n\n|  | Fruit | Type |\n| --- | ----- | ---- |\n| 0 | 1 | Apple |\n| 0 | 2 | Apple |\n| 0 | 3 | Apple |\n| 1 | 4 | Peach |\n| 1 | 5 | Peach |\n| 1 | 6 | Peach |\n\n### Ressources\n\n```youtube\nhttps://www.youtube.com/watch?v=wn4haNNjisw\n```\n\n\n\n## Challenge\n\n### Pandas par la pratique\n\n![](https://thumbor.forbes.com/thumbor/960x0/https%3A%2F%2Fblogs-images.forbes.com%2Fchrisbrantner%2Ffiles%2F2019%2F02%2Fimdb-freedive-1200x549.jpg)\n\nDans ce challenge, tu vas devoir répondre à une mission un peu corsée.\n\nCrée-toi une copie du notebook ci-après pour démarrer le challenge : [2.6 Pandas - Explode](https://colab.research.google.com/drive/1bKI-wtqQLdLqPD3o3uiDe22B5cpFcZQ6?usp=sharing)\n\nEnsuite poste en commentaire le lien vers ton notebook sur **Google Colaboratory** en lecture.\n\n### Critères de validation\n\n* Le fichier en lien est consultable pour toute personne disposant du lien\n* Toutes les missions ont été réalisées"
+    },
+    {
+      "id": 15129,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/1CKbMQI3sqm-1lBe3n8K64OvuTZQoJcpY?usp=sharing)"
+    }
+  ]
+}

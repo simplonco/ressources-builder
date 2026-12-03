@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T11:34:08+01:00",
+  "locale": "fr",
+  "quest_id": 1467,
+  "revision": {
+    "id": 12196,
+    "state": "published",
+    "title": "1.4 Pandas - Date and Time with Python and Pandas",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 12097,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nDans cette quête, tu découvriras le type date sur python, la manière de transformer un string en date ou vise versa.\net quelles sont les fonctionalitées qu'on peut utiliser pour le type Date. \n\n### Objectifs\n\n✅ Apprendre à utiliser le format Date avec Python.\n✅ Apprendre à utiliser le format Date avec Pandas\n\n### Sommaire\n\n\n### Connaissances théoriques\n#### Un problème de temps\n\nLes dates ont un format très compliqué à gérer par les langages informatiques. Les années comptent 365 jours (parfois 366), les jours comptent 24 heures, les heures comptent 60 minutes... Bref, rien n'est en base 10 ou en base binaire.\n![image](https://storage.googleapis.com/quest_editor_uploads/32EGxkE7JsRNgCkfRa6DsEtevzOlNxLC.jpg)\n\n#### Time avec Python\n\nAvec Python, nous disposons d'une librairie dédiée pour gérer le format des dates : `datetime`.\n\n```python\nfrom datetime import datetime\n```\n\nil y a 2 fonctions très importantes, qui fonctionnent de la même façon, mais en sens inverse :\n\n* strptime : convertit une chaîne de caractères en format de date\n* strftime : convertit le format de la date en chaîne de caractères\n\nIl vous suffit de spécifier le format de la date. Par exemple, pour convertir cet objet chaîne en format date :\n\n```python\n# Le premier argument est votre objet chaîne de caractères\n# Le deuxième argument est le format, ici, c'est un format anglo-saxon.\nvar_date = datetime.strptime('2018-01-04', '%Y-%m-%d')\n```\n\n`%Y` est pour l'année avec 4 caractères.\n\n```quiz\nfalse|||false|||true\n# Selon vous, pourquoi c'est %m et non %M ?\n[x] Parce que %M est toujours utilisé pour les minutes\n[] Parce que les développeurs ont fait une erreur\n```\n\nVous pouvez utiliser strftime pour afficher une date, par exemple dans un format français :\n\n```python\n# Le premier argument est votre objet date\n# Le deuxième argument est le format, ici, c'est un format français.\ndatetime.strftime(var_date, '%d/%m/%Y')\n\n>>> '04/01/2018'\n```\n\n#### Time avec Pandas\n\nAvec pandas, vous avez 2 options. La plus simple est d'utiliser la fonction intégrée de pandas :\n\n```python\npd.to_datetime(df['DATE'])\n```\n\n\\`\nC'est très simple, mais si votre colonne n'est pas standard, il est difficile d'adapter le format.\n\n\n\n\nUne solution plus complète, est d'utiliser l'ancienne bibliothèque datetime. Ainsi, vous pouvez personnaliser le format comme vous le souhaitez :\n\n```python\ndf['DATE'].apply(lambda x: datetime.strptime(x, '%Y-%m-%d'))\n```\n\n```alert-info\nPeut-être n'avez-vous pas encore vu cette syntaxe `.apply(lambda x :...)`. Ne vous inquiétez pas, vous la verrez très bientôt. Pour l'instant, vous pouvez simplement l'appliquer. Restez concentré sur les formats de date `%Y`, etc...\n```\n\n#### Opérations mathématiques sur les dates\n\nVous pouvez facilement ajouter un certain nombre de jours à une date avec la fonction timedelta(). Par exemple, essayez ceci :\n\n```python\nfrom datetime import timedelta\nprint(datetime.now() + timedelta(days=4))\n```\n\n```quiz\nfalse|||false|||true\n# Selon vous, quels seraient les bons codes pour savoir quelle date il sera dans 3 semaines ?\n[x] print(datetime.now() + timedelta(weeks=3))\n[x] print(datetime.now() + timedelta(days=21))\n[] print(datetime.now() + timedelta(hours=3))\n[] print(datetime.now() + timedelta(weeks==3))\n```\n\n### Resources\n\n```resource\nhttps://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes\n# List of format codes used to convert dates\n```\n\n```resource\nhttps://docs.python.org/3/library/datetime.html#datetime.timedelta\n# Timedelta official documentation\n```\n\n### Challenge\n\nDans ce challenge, vous devrez accomplir des missions pour apprendre à utiliser la bibliothèque datetime.\nClique sur le lien ci-dessous et réalise les exercices.\n**N'oublie pas de faire une copie du google colab sur ton propre Drive avant de commencer les exercices**\n[Type Date avec Python et Pandas](https://colab.research.google.com/drive/1kEAQIAQznAYS4e-8eH37BHfl1GT_Cwyv?usp=sharing)\n\n\n#### Critères de validation\n\n* Le fichier lié peut être lu par toute personne disposant du lien.\n* Toutes les missions ont été réalisées"
+    },
+    {
+      "id": 12098,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "#### Solution proposée\nDans ce [notebook](https://colab.research.google.com/drive/16Y_NZsPjZImlm3qu_izr2_b-2NfoWXDL?usp=sharing), tu trouveras des solutions possibles pour relever le défi. Ce ne sont pas les seules, mais elles fonctionnent !"
+    }
+  ]
+}

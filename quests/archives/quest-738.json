@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T11:34:03+01:00",
+  "locale": "fr",
+  "quest_id": 738,
+  "revision": {
+    "id": 14623,
+    "state": "published",
+    "title": "1.3 Pandas - Filtering",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 17426,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\n\nDans cette quête, tu apprendra à sélectionner des données en utilisant les filtres.\n\n![](https://miro.medium.com/max/1080/1*Io7MqMWpE5flq67RRD3lRw.jpeg)\n\n### Objectifs\n\n✅ Apprendre à utiliser les filtres bibliothèque avec Pandas\n✅ Ordonner les données en fonction d'une colonne\n✅ Obtenir des informations statistiques des données\n\n### Sommaire\n\n### Connaissances théoriques\n\n#### Filtrer des données\n\nAvec Pandas, tu peux filtrer les données que tu souhaites afficher suivant leurs valeurs.\n\nReprenons notre exemple de fruits :\n\n|  | apple | pear |\n| --- | ----- | ---- |\n| **last year** | 1 | 2 |\n| **last month** | 3 | 4 |\n| **today** | 5 | 6 |\n\n\n**Tests logiques**\nJe peux appliquer un test logique à une Série (= une colonne) ou bien à tout le DataFrame.\n\nTest logique pour le DataFrame entier, j'obtiens un DataFrame rempli de booléens :\n\n```python\ndf == 3\n```\n\n|  | apple | pear |\n| --- | ----- | ---- |\n| **last year** | False | False |\n| **last month** | True | False |\n| **today** | False | False |\n\n\n\nTest logique pour une Série, j'obtiens une Série remplie de booléens :\n\n```python\ndf['apple'] >= 3\n```\n\n|  | apple |\n| --- | ----- |\n| **last year** | False |\n| **last month** | True |\n| **today** | True |\n\n\n\n**Filtrer avec un .loc**\nRappelons-nous que la syntaxe du .loc permet de filtrer sur des lignes en fonction de leur en-tête de ligne. Comme ici :\n\n```python\ndf.loc[['last month', 'today']]\n```\n\n|  | apple | pear |\n| --- | ----- | ---- |\n| last month | 3 | 4 |\n| today | 5 | 6 |\n\n\n\nJe vais maintenant faire le même filtre, mais en indiquant au .loc de ne conserver que les lignes pour lesquelles ma Série renvoyait des \"True\".\n\n```python\ndf.loc[ df['apple'] >= 3 ]\n```\n\n|  | apple | pear |\n| --- | ----- | ---- |\n| last month | 3 | 4 |\n| today | 5 | 6 |\n\n```story\n**Attention**\nPour mettre plusieurs critères, Pandas n'utilise pas la syntaxe standard Python. Il faut utiliser la syntaxe suivante :\n\n* `or` doit être remplacé par `|`\n* `and` doit être remplacé par `&`\n\nPar exemple :\n`df.loc[ (df['apple'] >= 3) &  (df['pear'] < 6)]`\n```\n\n\n### Ressources\n\n\n\n```resource\nhttps://pandas.pydata.org/Pandas_Cheat_Sheet.pdf\n# Un toujours très bon \"cheatsheet\"\n```\n\n\n### Challenge\n\n![](https://thumbor.forbes.com/thumbor/960x0/https%3A%2F%2Fblogs-images.forbes.com%2Fchrisbrantner%2Ffiles%2F2019%2F02%2Fimdb-freedive-1200x549.jpg)\n\nDans ce challenge, tu vas devoir réaliser une nouvelle série de missions pour apprendre à utiliser pandas.\n\nCrée toi une copie du notebook ci-après pour démarrer le challenge : [1.3 Pandas - Filtering](https://colab.research.google.com/drive/1pGXjlsrNnb8FS8uzdjqeub0Oal89ajiO)\n\nEnsuite poste en commentaire le lien vers ton notebook sur **Google Colaboratory** en lecture.\n\n#### Critères de validation\n\n* Le fichier en lien est consultable pour toute personne disposant du lien\n* Toutes les missions ont été réalisées"
+    },
+    {
+      "id": 17427,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/161vuSWlT-WunKcMR0NDfayPz9jI-eWOj?usp=sharing)"
+    }
+  ]
+}
