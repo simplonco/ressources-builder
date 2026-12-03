@@ -15,7 +15,7 @@ Crée une variante d'une ressource existante en clonant le dépôt parent et en 
 ## Prérequis
 
 - La ressource parente doit exister dans `registry.jsonl`
-- Le dépôt distant du parent doit être accessible sur GitHub (`git@github.com:simplonco/{slug-parent}.git`)
+- Le dépôt distant du parent doit être accessible sur GitHub (`git@github.com-simplon:simplonco/{slug-parent}.git`, alias SSH décrit dans le skill `jekyll-deploy`)
 
 ## Flux de travail
 
@@ -44,13 +44,13 @@ Nouveau slug : `{slug-parent}-{suffixe}`
 ### Étape 3 : Cloner le dépôt parent
 
 ```bash
-git clone git@github.com:simplonco/{slug-parent}.git repos/{nouveau-slug}
+git clone git@github.com-simplon:simplonco/{slug-parent}.git repos/{nouveau-slug}
 rm -rf repos/{nouveau-slug}/.git
 ```
 
 ⚠️ Le `rm -rf .git` est indispensable : sans lui, le clone conserve l'origin du parent et `jekyll-deploy` risquerait de pousser la variante dans le dépôt parent.
 
-**Repli** : si le clone distant échoue, chercher dans `repos/archives/{slug-parent}` puis `repos/{slug-parent}`. Si introuvable → avertir l'utilisateur et arrêter.
+**Repli** : si l'alias `github.com-simplon` n'existe pas sur la machine, cloner via `git@github.com:simplonco/{slug-parent}.git` (les dépôts sont publics). Si le clone distant échoue encore, chercher dans `repos/archives/{slug-parent}` puis `repos/{slug-parent}`. Si introuvable → avertir l'utilisateur et arrêter.
 
 ### Étape 4 : Mettre à jour le titre
 

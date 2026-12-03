@@ -79,8 +79,8 @@ cd repos/{repo-name}
 # Initialiser le dépôt Git
 git init
 
-# Ajouter le remote SSH
-git remote add origin git@github.com:simplonco/{repo-name}.git
+# Ajouter le remote SSH (alias github.com-simplon, voir note ci-dessous)
+git remote add origin git@github.com-simplon:simplonco/{repo-name}.git
 
 # Ajouter tous les fichiers
 git add .
@@ -91,6 +91,8 @@ git commit -m "Initial commit: setup Jekyll site"
 # Push vers GitHub
 git push -u origin main
 ```
+
+**Note SSH** : le push passe par l'alias `github.com-simplon`, défini dans `~/.ssh/config` et associé à la clé du compte membre de `simplonco`. Avec `git@github.com:`, git utilise la clé par défaut et le push est refusé. Si l'alias n'existe pas sur la machine (`ssh -T git@github.com-simplon` échoue), revenir à `git@github.com:simplonco/{repo-name}.git`.
 
 ### Étape 6 : Vérification post-push
 
