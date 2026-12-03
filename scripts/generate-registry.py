@@ -43,6 +43,26 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+NUMBERED_TITLE = re.compile(r"^(\d+(?:\.\d+)*)\s+(\S+)(.*)$")
+
+
+def title_sort_key(title):
+    """Clé de tri des titres : regroupe les séries numérotées par thème.
+
+    « 2.1 Pandas - Merge » se trie comme « Pandas 2.1 - Merge » : thème (premier
+    mot après le numéro), puis numéro de la série (1.2 avant 1.10). Les titres
+    sans numéro du même thème viennent après la série (« Python - Shorthand
+    syntax » après « 4.8 Python - Inheritance »).
+    """
+    match = NUMBERED_TITLE.match(title)
+    if match:
+        number, theme, rest = match.groups()
+        return (theme.lower(), 0, tuple(int(n) for n in number.split(".")), rest.lower())
+    words = title.split()
+    theme = words[0].lower() if words else ""
+    return (theme, 1, (), title.lower())
+
+
 def extract_en_cours_section(path):
     """Extrait la section « En cours » existante depuis REGISTRY.md."""
     if not os.path.exists(path):
@@ -78,7 +98,7 @@ def generate_domain_md(domain, entries, slug_index):
     lines = [f"# {domain}\n"]
     lines.append("| Titre | Niveau | Variante de | ID | Repos | Site |")
     lines.append("|-------|--------|-------------|-----|-------|------|")
-    for e in sorted(entries, key=lambda x: x["title"]):
+    for e in sorted(entries, key=lambda x: title_sort_key(x["title"])):
         title = e["title"]
         anchor = f"#{slugify(title)}"
         title_link = f"[{title}]({anchor})"
