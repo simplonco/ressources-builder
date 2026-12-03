@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T15:08:55+01:00",
+  "locale": "fr",
+  "quest_id": 1213,
+  "revision": {
+    "id": 10805,
+    "state": "published",
+    "title": "Parse a JSON file with Pandas",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 10706,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Introduction\nSi l'arborescence des JSON n'est pas trop profonde, tu peux les transformer en DataFrame. Après tout, c'est ce à quoi tu es habitué. Heureusement pour toi, il y a une fonction pour faire cela !\n\n### Objectifs\n\n✅ Apprends à transformer un fichier JSON en un DataFrame\n\n## Sommaire\n\n### Ressources\n```resource\nhttps://pandas.pydata.org/docs/reference/api/pandas.read_json.html\n# Documentation Pandas\n```\n\n\n### Challenge\n\nDans un nouveau notebook, exécute le code ci-dessous :\n\n```python\nimport json\nimport requests\n\nlink = \"https://raw.githubusercontent.com/WildCodeSchool/java-jsonparse/master/weather.json\"\n\n# This function gets the file content from the URL\nr = requests.get(link)\n\n# You can access to the text content with this function\nr.text\n\ndata = json.loads( r.text)\n```\n\n1. Affiche la valeur de l'attribut `name`\n\n2. Affiche les valeurs des attributs `lat` et `lon` de l'élément `coord` contenu dans la racine\n\n3. Parcours tous les éléments dans `weather` et affiche le contenu de `main` (peut-être avec une boucle ?)\n\nVoici le résultat attendu de ces 3 premières questions :\n\n```shell\n* City name: London\n* City latitude: 51.51\n* City longitude: -0.13\n* Weather: Drizzle\n* Weather: Clear\n```\n\n4. Essaye maintenant d'importer ton fichier json dans pandas :\n\n```python\n# You can directly read JSON from your request object\nprint(r.json())\n\n# And you can import JSON object to pandas\npd.json_normalize(r.json())\n```\n\nTu obtiens un DataFrame avec une seule ligne ? C'est normal, notre fichier JSON contient un premier niveau \"weather\". Nous allons indiquer à Pandas de descendre au niveau inférieur (ici dans l'enregistrement `weather`). Pour cela, nous utilisons le paramètre `record_path`. Nous pouvons aussi utiliser le paramètre `meta` pour indiquer de conserver des éléments d'un niveau supérieur:\n\n```python\npd.json_normalize(r.json(),  \n                  record_path= \"weather\",\n                  meta = 'dt')﻿\n```\n\n5. Filtre maintenant ton DataFrame avec Pandas pour afficher uniquement les colonnes suivantes : main (celui qui est à l'intérieur de weather), name, and visibility.\n\n![](http://images.innoveduc.fr/data/collect/JSON/expected_result_json.png)\n\n\n\n####  Critères d'acceptation\n\n\n* Le fichier lié est disponible et lisible\n* Toutes les missions sont réalisées\n\n==$==\n#### Solution proposée\n\n\n\nDans ce [notebook](https://colab.research.google.com/drive/1gjfahLRa0kIGYdnHxbB4KAYTSjjhKl-R?authuser=1), tu trouveras des solutions possibles pour relever le défi. Ce ne sont pas les seules, mais elles fonctionnent !"
+    }
+  ]
+}

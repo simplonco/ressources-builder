@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T15:08:22+01:00",
+  "locale": "fr",
+  "quest_id": 1152,
+  "revision": {
+    "id": 14972,
+    "state": "published",
+    "title": "Plotly Express: Interactive charts",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18043,
+      "chapter_type": "content",
+      "title": null,
+      "content": "```story\nVous devez d'abord avoir terminé la quête Seaborn:\n```\n\n```quests\n1151\n```\n\nVoulez-vous une nouvelle librairie de cartes ? Oui, bien sûr !\n\n### Objectifs\n\n✅ Apprendre la syntaxe de plotly express\n✅ Dessiner des graphiques interactifs\n✅ Dessiner des graphiques dynamiques\n\n![](https://i.ytimg.com/vi/j0wvKWb337A/maxresdefault.jpg)\n\n### Sommaire\n\n### Ressources\n\nTout d'abord, regardez cette vidéo :\n\n```youtube\nhttps://youtu.be/lD7VQJl5TDo?t=33\n```\n\nEssayez ensuite d'accomplir la quête. Vous devrez utiliser la documentation officielle. Attention, si vous faites une recherche sur google, Plotly propose deux bibliothèques différentes :\n\n* **Plotly express** : c'est celle que nous utilisons dans cette quête. Vous la trouverez souvent abrégée en px. (import plotly.express as px)\n* **Plotly Graph object / Dash** : beaucoup plus complet, mais proche du langage JavaScript. Il n'est pas abordé dans cette quête. N'utilisez donc pas la mauvaise ressource ! (import plotly.graph\\_objects as go)\n\n```resource\nhttps://plotly.com/python/plotly-express/\n# Documentation officielle\n```\n\n```resource\nhttps://towardsdatascience.com/using-plotly-express-to-create-interactive-scatter-plots-3699d8279b9e/\n# Using Plotly Express to Create Interactive Scatter Plots\n```\n\n### Challenge\n\nCréez une copie de [Plotly Express: Interactive charts](https://colab.research.google.com/drive/1WLaN5Pt45bymm6X-IzacApv-sMSyphFS?usp=sharing)\n\nIl ne vous reste plus qu'à remplir toutes les missions qu'il contient ;-).\n\nPubliez ensuite le lien vers votre carnet de notes Google Colaboratory en tant que solution afin que toute personne disposant du lien puisse le lire.\n\n### Critères de validation\n\n* Le fichier lié peut être référencé et lu.\n* Toutes les missions sont exécutées."
+    },
+    {
+      "id": 15065,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/1T31EF1JiV5CeMfHZiF6fgxti2X3zM534?usp=sharing)"
+    }
+  ]
+}

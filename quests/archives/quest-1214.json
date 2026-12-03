@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T15:09:17+01:00",
+  "locale": "fr",
+  "quest_id": 1214,
+  "revision": {
+    "id": 10775,
+    "state": "published",
+    "title": "Parse a JSON file - Challenge",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 10676,
+      "chapter_type": "content",
+      "title": null,
+      "content": "```alert info\nIl s'agit d'une quête de défi. Pas de concept nouveau ici, et une liberté globale pour votre analyse. C'est l'opportunité d'utiliser toutes vos connaissances sur un nouveau jeu de données.\n```\n\n## Prérequis\n\n```quests\n1333, 1213\n```\n### Objectifs\n\n✅ Apprenez à manipuler un fichier Json avec des pandas\n\n\n## Défi\n\nDans ce défi, vous devrez importer et analyser [ce fichier JSON](https://raw.githubusercontent.com/murpi/wilddata/master/quests/monthlySalesbyCategoryMultiple.json), et afficher un DataFrame complet.\n\nVotre DataFrame doit avoir 24 lignes. Les premières lignes du résultat attendu sont ici :\n\n![](http://images.innoveduc.fr/data/collect/JSON/expected_result_json_challenge.png)\n\n### Critères de validation\n\n* Le fichier lié peut être lu par toute personne disposant du lien\n* Toutes les missions ont été réalisées"
+    },
+    {
+      "id": 12314,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Tu trouveras dans [ce notebook](https://colab.research.google.com/drive/11qF6GrStqgGeDep1QLUOrYDBQUgCmY4-) une solution au challenge."
+    }
+  ]
+}
