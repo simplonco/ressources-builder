@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Vérifie la fidélité d'une conversion quest JSON → README.md Jekyll.
 
-Usage: python3 scripts/verify-conversion.py <quest_id>
+Usage: python3 scripts/verify-conversion.py <quest_id> [slug]
+
+Le slug (nom du dossier dans repos/) est facultatif : sans lui, le dépôt est
+retrouvé par son titre.
 
 Compare les titres, paragraphes, blocs spéciaux et images
 entre le JSON source et le README.md généré.
@@ -250,28 +253,52 @@ def normalize_for_match(s):
     return s.strip().lower()
 
 
-def find_readme_for_quest(quest_id, data):
-    """Trouve le README.md correspondant à une quest."""
-    title = data['revision']['title']
-    title_norm = normalize_for_match(title)
+def find_readme_for_quest(quest_id, data, slug=None):
+    """Trouve le README.md correspondant à une quest.
+
+    Si `slug` est fourni, utilise directement `repos/{slug}/`.
+    Sinon, cherche d'abord un titre identique ; à défaut, un titre qui contient
+    l'autre, mais seulement s'il n'y a qu'un candidat (sinon « 1.2 ML - Régression
+    linéaire » pourrait tomber sur « 1.2 ML - Régression linéaire multiple »).
+    """
     repos_dir = PROJECT_ROOT / 'repos'
-    for d in repos_dir.iterdir():
-        if d.is_dir() and not d.name.startswith('.'):
-            config = d / '_config.yml'
-            if config.exists():
-                with open(config) as f:
-                    config_content = f.read()
-                # Chercher la ligne title: dans le config
-                for line in config_content.split('\n'):
-                    if line.strip().startswith('title:'):
-                        config_title = line.split(':', 1)[1].strip().strip('"').strip("'")
-                        config_title_norm = normalize_for_match(config_title)
-                        if title_norm == config_title_norm or title_norm in config_title_norm or config_title_norm in title_norm:
-                            return d / 'README.md'
+    if slug:
+        return repos_dir / slug / 'README.md'
+
+    title_norm = normalize_for_match(data['revision']['title'])
+    exact, partial = [], []
+    for d in sorted(repos_dir.iterdir()):
+        if not d.is_dir() or d.name.startswith('.') or d.name == 'archives':
+            continue
+        config = d / '_config.yml'
+        if not config.exists():
+            continue
+        with open(config) as f:
+            config_content = f.read()
+        for line in config_content.split('\n'):
+            if line.strip().startswith('title:'):
+                config_title = line.split(':', 1)[1].strip().strip('"').strip("'")
+                config_title_norm = normalize_for_match(config_title)
+                if title_norm == config_title_norm:
+                    exact.append(d)
+                elif title_norm in config_title_norm or config_title_norm in title_norm:
+                    partial.append(d)
+                break
+
+    if len(exact) == 1:
+        return exact[0] / 'README.md'
+    candidates = exact or partial
+    if len(candidates) == 1:
+        return candidates[0] / 'README.md'
+    if len(candidates) > 1:
+        print(f"⚠️ Plusieurs dépôts correspondent au titre de la quest {quest_id} :")
+        for d in candidates:
+            print(f"  - {d.name}")
+        print(f"Précise le dossier : python3 scripts/verify-conversion.py {quest_id} <slug>")
     return None
 
 
-def verify(quest_id):
+def verify(quest_id, slug=None):
     """Vérifie la fidélité d'une conversion."""
     json_path = PROJECT_ROOT / 'quests' / 'todo' / f'quest-{quest_id}.json'
     if not json_path.exists():
@@ -285,7 +312,7 @@ def verify(quest_id):
     json_content = '\n\n'.join(page['content'] for page in data['pages'])
     title = data['revision']['title']
 
-    readme_path = find_readme_for_quest(quest_id, data)
+    readme_path = find_readme_for_quest(quest_id, data, slug)
     if not readme_path or not readme_path.exists():
         print(f"❌ README.md non trouvé pour quest {quest_id}")
         return False
@@ -417,8 +444,9 @@ def verify(quest_id):
 
 if __name__ == '__main__':
     if len(sys.argv) < 2:
-        print("Usage: python3 scripts/verify-conversion.py <quest_id>")
+        print("Usage: python3 scripts/verify-conversion.py <quest_id> [slug]")
         sys.exit(1)
     quest_id = int(sys.argv[1])
-    success = verify(quest_id)
+    slug = sys.argv[2] if len(sys.argv) > 2 else None
+    success = verify(quest_id, slug)
     sys.exit(0 if success else 1)
