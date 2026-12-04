@@ -441,6 +441,8 @@ Récapituler à l'utilisateur : les notebooks accessibles ou non, les bugs trouv
 python3 scripts/verify-conversion.py {{quest_id}}
 ```
 
+Le dépôt est retrouvé par son titre. Si plusieurs dépôts ont des titres proches (le script le signale), préciser le dossier : `python3 scripts/verify-conversion.py {{quest_id}} {{DOMAIN}}-{{SLUG}}`.
+
 Le script vérifie automatiquement :
 - Les titres (sections manquantes et inventées)
 - Les paragraphes (ratio de similarité)
@@ -566,8 +568,8 @@ Informer l'utilisateur que le brouillon a été annulé. Aucun fichier dans `reg
 
 | Syntaxe source | Équivalent Jekyll |
 |---------------|-------------------|
-| ` ```alert-info\n...\n``` ` | Contenu avec `{:.alert-info}` après chaque paragraphe |
-| ` ```alert-warning\n...\n``` ` | Contenu avec `{:.alert-warning}` après chaque paragraphe |
+| ` ```alert-info\n...\n``` ` | `{:.alert-info}` après le paragraphe, **seulement si c'est un vrai encadré** (voir « Encadrés rares ») ; sinon texte normal |
+| ` ```alert-warning\n...\n``` ` | `{:.alert-warning}` après le paragraphe, **seulement si c'est un vrai piège** (voir « Encadrés rares ») ; sinon texte normal |
 | ` ```alert-error\n...\n``` ` | `{:.alert-warning}` (error → warning) |
 | ` ```alert-success\n...\n``` ` | `{:.alert-info}` (success → info) |
 | ` ```xtext story\n...\n``` ` | Bloc quote `> ` avec chaque ligne préfixée |
@@ -610,7 +612,8 @@ Les sources copient souvent des exemples depuis la console Python : lignes préf
 Réécrire chaque bloc pour qu'il soit copiable et exécutable tel quel :
 
 - retirer les invites `>>>` et `...` ;
-- mettre chaque résultat en commentaire, juste sous la ligne qui le produit (`# ['a', 'B', 'c']`, `# TypeError: …`) ; fusionner les blocs de sortie séparés dans le bloc de code ;
+- résultat de **1 à 3 lignes** : le mettre en commentaire, juste sous la ligne qui le produit (`# ['a', 'B', 'c']`, `# TypeError: …`) ; fusionner les blocs de sortie séparés dans le bloc de code ;
+- résultat de **4 lignes ou plus** (DataFrame, `cv_results_`, rapport de classification, boucle qui affiche plusieurs lignes…) : ne pas le commenter, c'est illisible. Le bloc ` ```python ` ne garde que le code ; juste après, une ligne `Sortie :` puis un bloc ` ```text ` avec le résultat tel qu'affiché. Si un bloc produit plusieurs sorties longues, le découper en morceaux de code suivis chacun de leur sortie, sans couper une boucle ou une fonction ;
 - une expression seule (`liste[1]`) n'affiche rien hors de la console : l'entourer de `print(...)` ;
 - écrire le résultat tel que Python l'affiche réellement (`print("monjour")` affiche `monjour`, sans guillemets ; les listes s'affichent avec des apostrophes) ;
 - pour les valeurs qui changent à chaque exécution (`id()`, nombres aléatoires), ajouter « (le nombre sera différent chez toi) ».
@@ -632,6 +635,22 @@ Après :
 liste = ['a', 'b', 'c']
 print(liste[1])
 # b
+```
+````
+
+Sortie longue, après :
+````
+```python
+print(df.describe().round(2))
+```
+
+Sortie :
+
+```text
+        Age   Fare
+count  714.0  891.0
+mean    29.7   32.2
+...
 ```
 ````
 
@@ -706,6 +725,18 @@ Après :
 Contenu de l'alerte
 {:.alert-info}
 ```
+
+#### Encadrés rares
+
+Certaines sources encadrent presque chaque paragraphe : les recopier tels quels donne des pages saturées de boîtes, où plus rien ne ressort. Un `{:.alert-…}` s'applique à un seul bloc : un encadré de la source qui contient un titre en gras, une liste et un exemple deviendrait trois boîtes.
+
+- Le **texte de cours** (définitions, explications, listes, « Exemple concret », « Utilisations principales »…) reste du texte normal, même s'il est dans un bloc `alert-*` de la source. Un intitulé en gras reste en gras, sans encadré.
+- `{:.alert-info}` seulement pour un **point clé** à retenir, une **astuce** pratique ou un **renvoi** vers une autre ressource (et le lien `[Voir la solution](solution){:.alert-info}`).
+- `{:.alert-warning}` seulement pour un **piège réel** : erreur fréquente, fuite de données, comportement surprenant du code, sécurité. « Ces notions seront vues plus tard » n'est pas un avertissement.
+- **Jamais deux encadrés d'affilée** : fusionner en un seul paragraphe ou déclasser le second en texte normal.
+- Viser **3 à 6 encadrés par page** (README), lien solution compris ; 0 à 3 dans `solution.md`.
+
+Ne supprimer aucun texte en appliquant cette règle : seul l'encadrement change.
 
 ### xtext story
 
