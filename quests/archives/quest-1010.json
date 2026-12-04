@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T16:34:37+01:00",
+  "locale": "fr",
+  "quest_id": 1010,
+  "revision": {
+    "id": 14899,
+    "state": "published",
+    "title": "4.2 ML pipeline - Cross Validation",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 17895,
+      "chapter_type": "content",
+      "title": null,
+      "content": "### Objectifs\n\n- Comprendre la notion de validation croisée\n- Savoir utiliser la validation croisée implémentée dans Scikit-Learn\n\n### Introduction\n\nTu connais déjà le découpage entre jeu d'entrainement et jeu de validation (le fameux TrainTestSplit).Dans cette quête tu vas découvrir la CrossValidation, ou validation croisée. Le principe est de s'appuyer sur la technique du TrainTestSplit, et de reproduire plusieurs fois ce découpage.\n\nPar exemple, si on découpe un jeu de donnée en 5 parts égales, nous pouvons prendre une première partie de 20% qui servira de jeu de validation, et les 80% restant pour l'entrainement. Puis on vient changer les 20% du jeu de validation, et ceci 5 fois de suite.Un petit schéma valant mieux que 1000 mots :\n\n![cross validation schema](https://storage.googleapis.com/quest_editor_uploads/6dQVQPswZLl4B4DguW7LDleECx2evH0s.png)\n\n\nLa CrossValidation permet d'améliorer notre confiance dans la métrique utilisée, en évitant les biais liés au découpage du jeu d'entrainement.\n\n### Avec scikit-learn\n\nTu as sans doute remarqué que si tu lançais plusieurs fois un train-test split, tu obtenais des scores différents. C'est normal, car le découpage est différent à chaque fois (c'est le fameux **shuffle**). C'est d'autant plus vrai sur les petits dataset. Et c'est embêtant pour avoir confiance dans notre métrique. \nAfin de \"bloquer\" le shuffle, pour qu'il agisse toujours de la même manière, nous utilisons souvent l'argument du **random_state**. Cela permet que notre script soit **reproductible**, avec les mêmes résultats. Mais qui nous dit que le découpage soit représentatif de notre dataset ? \n\nPour cela nous utiliserons la CrossValidation qui permet de balayer tout le dataset avec des découpages différents.\n\n```python\nfrom sklearn.model_selection import cross_val_score\ncross_val_score(LogisticRegression(), X, y)\n```\n\nQuelques remarques : \n- La crossvalidation va devoir entrainer autant de modèles que de découpages, car à chaque fois, le jeu d'entrainement change.\n- La crossvalidation va calculer autant de scores que de découpages, car à chaque fois, le jeu de test change.\n\n**Par conséquent, nous fournissons directement `X` et `y` et non pas `X_train` et `y_train`, car c'est la crossvalidation qui fera les découpage successifs.**\nNous devons luis fournir le modèle à entrainer (ici, une régression logistique).\n\nLa crossvalidation nous retourne un array d'une longueur égale au nombre de découpages (par défaut, `5`) :\n\n```shell-black\narray([0.79606742, 0.84101124, 0.87316384, 0.86186441, 0.86186441])\n```\n\nPlus il y a d'écart entre les valeurs, moins nous avons confiance dans la métrique (ca signifie que le découpage a beaucoup d'influence sur notre score). Nous pouvons calculer la moyenne de ces métriques qui sera alors un bon indicateur.\n\n**Paramètre : cv**\n\n```python\ncross_val_score(KNeighborsClassifier(weights = 'distance'), \n                X, y, \n                cv = 3 )\n```\n\n```shell-black\narray([0.76824324, 0.80878378, 0.76355932])\n```\n\nVous pouvez ajouter vos arguments habituels dans votre algorithme de machine learning (ici `weights`).\nVous pouvez spécifier le nombre de découpages (ici `3`).\n\n\n### Ressources\n\n```resource\nhttp://www.xavierdupre.fr/app/papierstat/helpsphinx/notebooks/wines_knn_cross_val.html\n# Un exemple d'utilisation dans Scikit-Learn par le toujours très bon Xavier Dupré\n```\n\n\n\n### Challenge\n\nNous allons nous replonger dans le Titanic. Le [dataset se situe ici](https://web.stanford.edu/class/archive/cs/cs109/cs109.1166/stuff/titanic.csv). A partir de ce dataset :\n\n- Tu vas effectuer une classification supervisée sur la colonne \"survived\", en effectuant un traintestsplit (sans fixer le random_state),  puis un classifieur de ton choix (knn, decision tree, régression logistique, etc...). Tu dois faire apparaitre clairement l'accuracy score du jeu d'entrainement et celui du jeu de test.\n\n- Dans un nouveau bloc de code, tu vas effectuer exactement la même étape que précédemment. Comme tu n'as pas fixé le random_state, le score devrait être différent.\n\n- Avec ce même classifier, tu vas lancer une crossvalidation avec un découpage en 6 parties. La CrossValidation renforce-t-elle votre confiance dans cette prédiction ?\n\n- Tu vas calculer la moyenne et l'écart-type des 6 scores obtenus.\n\n### Critères de validation\n- Le notebook Colab est partagé\n- Une classification supervisée est effectuée, l'accuracy score du jeu d'entrainement et celui du jeu de test est bien présent\n- Une CrossValidation est effectuée\n- La CrossValidation possède un découpage en 6 parties et les 6 scores sont affichés"
+    },
+    {
+      "id": 17896,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Une solution [ici](https://colab.research.google.com/drive/1is1mCB-Cw1lX-4urD-VckrBoiw9a-KlQ?usp=sharing)"
+    }
+  ]
+}

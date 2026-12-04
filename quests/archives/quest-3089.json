@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-03T16:32:21+01:00",
+  "locale": "fr",
+  "quest_id": 3089,
+  "revision": {
+    "id": 15008,
+    "state": "published",
+    "title": "Streamlit partie 2 - Manipuler des graphiques",
+    "description": "Créer des dashboard avec Streamlit"
+  },
+  "pages": [
+    {
+      "id": 18009,
+      "chapter_type": "content",
+      "title": "Introduction",
+      "content": "Dans cette partie nous allons explorer quelques méthodes de gestion et d'affichage de données dans Streamlit. Prêt pour créer votre 1er Dashboard ?\n\n![ ](https://cdn.thenewstack.io/media/2021/11/28de6660-screen-shot-2021-11-29-at-6.46.11-am.png)\n\n### Objectifs\n\n* Manipuler des données avec Streamlit\n\n* Créer un dashboard avec Streamlit"
+    },
+    {
+      "id": 18012,
+      "chapter_type": "content",
+      "title": "Manipuler des données avec Streamlit",
+      "content": "Streamlit permet de facilement lire des données et de les afficher dans vos applications web. Vous trouverez ces fonctions 👉[ici](https://docs.streamlit.io/develop/api-reference/data)👈.\n\nVoyons les principales fonctions :\n* [st.dataframe()](https://docs.streamlit.io/develop/api-reference/data/st.dataframe) : Elle prend un objet DataFrame en argument et l'affiche dans un format tabulaire clair et lisible.\n* [st.table()](https://docs.streamlit.io/develop/api-reference/data/st.table) : Elle prend une structure de données compatible (liste de listes, NumPy array, DataFrame) et l'affiche dans une table HTML.\n* [st.json()](https://docs.streamlit.io/develop/api-reference/data/st.json) : Elle prend un objet JSON en argument et l'affiche dans un format clair et indenté, facilitant sa lecture et sa compréhension.\n* [st.metric()](https://docs.streamlit.io/develop/api-reference/data/st.metric) : elle affiche un indicateur visuel clair et concis pour une métrique importante, comme la progression d'un processus, la performance d'un système ou la valeur d'un KPI.   \n\nLes fonctions suivantes sont un peu plus évoluées. Lisez la documentation pour mieux savoir vous en servir :\n* [st.data_editor()](https://docs.streamlit.io/develop/api-reference/data/st.data_editor) : Elle prend un objet DataFrame ou une liste de listes comme argument et affiche un éditeur de données interactif. Les utilisateurs peuvent visualiser, modifier et enregistrer les données directement dans l'application.\n* [st.column_config]() : Elle prend le nom d'une colonne et définit des options"
+    },
+    {
+      "id": 18108,
+      "chapter_type": "content",
+      "title": "Créer des graphiques avec Streamlit",
+      "content": "Streamlit offre plusieurs options pour créer des visualisations de données attrayantes et interactives dans vos applications web. Voici les étapes générales pour créer un graphique avec Streamlit :\n1. Importer les bibliothèques nécessaires\n2. Préparer vos données\n3. Créer la figure du graphique\n4. Afficher le graphique avec Streamlit\n\n\n#### Afficher un graphique avec Matplotlib\n\n\n```python\nimport streamlit as st\nimport matplotlib.pyplot as plt\n\n# Données d'exemple\nx = [1, 2, 3, 4, 5]\ny = [3, 5, 7, 2, 1]\n\n# Création de la figure du graphique\nfig, ax = plt.subplots()\nax.plot(x, y)\nplt.xlabel(\"Axe X\")\nplt.ylabel(\"Axe Y\")\nplt.title(\"Graphique linéaire\")\n\n# Afficher du graphique avec Streamlit\nst.pyplot(fig)\n\n```\n\n#### Afficher un graphique avec Seaborn\n\nLe module Seaborn, que vous connaissez déjà, propose de nombreux jeux de données intégrés. Ces datasets sont très pratiques pour s'entraîner à la visualisation de données. Ici, nous allons utiliser le dataset \"Iris\".\n\n```python\nimport streamlit as st\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\n# Charger le dataset Iris\ndata = sns.load_dataset('iris')\n\n# Créer un graphique barbplot\nsns.barplot(x='species', y='sepal_length', data=data)\n\n# Afficher le graphique avec Streamlit\nst.pyplot(plt.gcf())\n```\n\n\n#### Afficher un graphique avec Plotly\n\n```python\nimport streamlit as st\nimport seaborn as sns\nimport plotly.express as px\n\niris = sns.load_dataset(\"iris\")\nfig = px.scatter(\n    iris,\n    x=\"sepal_width\",\n    y=\"sepal_length\",\n    color=\"species\",\n    size=\"petal_length\",\n    hover_data=[\"petal_width\"])\n\nst.plotly_chart(fig)\n```\n\n#### Afficher un graphique avec Streamlit\n\nIl est également possible de créer des graphiques avec des fonctions propres à Streamlit. Les voici :    \n\n* [st.area_chart()](https://docs.streamlit.io/develop/api-reference/charts/st.area_chart) : Cette fonction permet de créer un **graphique à aires pour visualiser des données continues qui changent au fil du temps**. Elle est particulièrement utile pour représenter des tendances, des cumuls ou des distributions de données.      \n* [st.bar_chart()](https://docs.streamlit.io/develop/api-reference/charts/st.bar_chart) : Cette fonction permet de créer un **graphique à barres pour comparer des valeurs catégorielles ou numériques**. Elle est utile pour visualiser des distributions de données, des comparaisons entre groupes ou des progressions temporelles.\n* [st.line_chart()](https://docs.streamlit.io/develop/api-reference/charts/st.line_chart) : Cette fonction permet de créer un **graphique linéaire pour visualiser des relations entre des variables continues**. Elle est utile pour montrer des tendances, des corrélations ou des progressions temporelles.\n* [st.map()](https://docs.streamlit.io/develop/api-reference/charts/st.map) : Cette fonction permet de créer une **carte pour visualiser des données géographiques**. Elle est utile pour afficher la distribution de données sur une carte, les tendances régionales ou les comparaisons géographiques. Elle se base sur la valeur de la latitude et de la longitude.\n\n* [st.scatter_chart()](https://docs.streamlit.io/develop/api-reference/charts/st.scatter_chart) : Cette fonction permet de créer un **diagramme à nuages de points** pour visualiser la relation entre deux variables continues. Elle est utile pour identifier des tendances, des regroupements, des valeurs aberrantes et des corrélations."
+    },
+    {
+      "id": 18103,
+      "chapter_type": "exercise",
+      "title": null,
+      "content": "Voici un exemple de résultat attendu pour cet exercice :    \n![](https://github.com/Patrick-Wampe/images/blob/main/Que%CC%82te%20Streamlit%20Partie%202%20Challenge.png?raw=true)\n\n\nL'utilisateur pourra sélectionner un des datasets du module [seaborn](https://github.com/mwaskom/seaborn-data) (ici \"flights.csv\"), une colonne X et une colonne Y, et un graphique Streamlit parmi ces 3 ci-dessous :    \n- scatter_chart\n- bar_chart\n- line_chart\n\n\nIl y aura également un bouton qui coché affiche la matrice de corrélation des données numériques.\n\nVous mettrez le code dans un notebook et partagerez le lien en lecture.\n\n\n### Critères de validation\n- Le code est fonctionnel et permet d'obtenir un résultat similaire à l'exemple du challenge"
+    }
+  ]
+}
