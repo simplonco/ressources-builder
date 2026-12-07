@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-07T14:31:54+01:00",
+  "locale": "fr",
+  "quest_id": 1890,
+  "revision": {
+    "id": 15401,
+    "state": "published",
+    "title": "Regex & Pandas",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18686,
+      "chapter_type": "content",
+      "title": null,
+      "content": "```alert-info\nCeci est une quête challenge. Il n'y a pas vraiment de nouvelles notions. Tu vas devoir utiliser ensemble plusieurs techniques que tu as appris précédemment.\nAs-tu bien fini cette quête ?\n```\n\n```quests\n1776\n```\n\n### Objectifs\n\n- Utiliser RegEx et Pandas ensemble grâce à l'accesseur str et à la méthode extract : \n\n```python\ndf=pd.DataFrame({\"content\" : [\"52 avenue des Champs Elysées 75008 Paris\", \"place du Tertre 75018 Paris\"]})\ndf['code_postal'] = df[\"content\"].str.extract(r\"(\\d{5})\")\n```\n\n```alert-info\nPandas impose de préciser des groupes entre parenthèses !\nChaque groupe créera une nouvelle colonne. Par exemple : \n```python\ndf[['code_postal','ville']] = df[\"content\"].str.extract(r\"(\\d{5}) (\\w+)\")\n```\n\n\n\n### Challenge\n\nDans ce challenge, tu devras accomplir une série de missions en utilisant RegEx et Pandas.\n\nCrée [une copie de ce notebook](https://colab.research.google.com/drive/1t_IYGM40GE9zBI1BnYsrGUfBtjoVvrDf) et relève le défi.\n\nPublie ensuite le lien vers ton notebook en tant que solution ; partage-le avec des autorisations de lecture.\n\n### Critères de validation\n- Le fichier lié peut être lu par toute personne disposant du lien\n- Toutes les missions ont été effectuées correctement"
+    },
+    {
+      "id": 18687,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "Quest solution : [here](https://colab.research.google.com/drive/1Bxxac-U_RsmrHLcwq0GigeHyK7lPRCn7)"
+    }
+  ]
+}

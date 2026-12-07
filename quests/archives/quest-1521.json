@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-07T14:32:02+01:00",
+  "locale": "fr",
+  "quest_id": 1521,
+  "revision": {
+    "id": 4765,
+    "state": "published",
+    "title": "GeoCoding - Nominatim OpenStreetMap",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 4707,
+      "chapter_type": "content",
+      "title": null,
+      "content": "```alert-info\nAs-tu bien terminé cette quête au préalable ?\n```\n\n```quests\n1272\n```\n\n### Introduction\n\nTu connais déjà le GéoCodage. Aujourd'hui, tu vas utiliser cette technique sur une autre API, afin de pouvoir trouver des coordonnées partout dans le monde.\n\n### Objectifs\n\n- Géocoder des coordonnées géographiques partout dans le monde\n\n\n### Nominatim\n\nNominatim est l'API proposée par OpenStreetMap. Elle est très similaire à celle que tu connais déjà, tu ne seras donc pas perdu dans cette quête.\n\n```alert-info\nNominatim fournit 2 champs séparés `lat` pour la latitude et `lon` pour la longitude. Il n'y a donc rien à inverser cette fois entre les systèmes latins et anglo-saxons.\n```\n\n### Ressources\n\n```resource\nhttps://fr.wikipedia.org/wiki/G%C3%A9ocodage\n# Géocodage\n```\n\n```resource\nhttps://nominatim.org/release-docs/develop/api/Search/\n# Documentation de l'API Nominatim\n```\n\n```resource\nhttps://developers.google.com/maps/documentation/geocoding/intro\n# Documentation de l'API de Google Maps (inscription nécessaire)\n```\n\n### Challenge\n\nDans cette quête, tu vas devoir effectuer toutes les missions [présentes dans le notebook suivant](https://colab.research.google.com/drive/1RM4EYHjjzza7s2AULcEWzSLPbCatlsbL?usp=sharing).\n\n\n\n### Critères de validation\n- Les missions sont effectuées\n- La carte avec les 4 restaurants est bien affichée, à un niveau de zoom cohérent, et les infobulles indiquent les noms des restaurants"
+    }
+  ]
+}
