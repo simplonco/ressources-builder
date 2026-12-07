@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-07T10:46:09+01:00",
+  "locale": "fr",
+  "quest_id": 767,
+  "revision": {
+    "id": 8383,
+    "state": "published",
+    "title": "General Data Protection Regulation (GDPR) - Module 2",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 8299,
+      "chapter_type": "content",
+      "title": null,
+      "content": "![](https://images.theconversation.com/files/218904/original/file-20180514-100697-ig8lqn.jpg?ixlib=rb-1.1.0&q=45&auto=format&w=926&fit=clip)\n\nPour ce second challenge, tu devras valider le module 2.\n\n### Modules\n\n* **Module 2 : Les principes de la protection des données**\n\n\n### Challenge\n\n![](https://media2.giphy.com/media/GgcusW5RLS9Nu/giphy.gif)\n\nDans cette série de défis, tu dois passer le MOOC et le réussir. **Dans ce premier défi, tu dois valider le Module 2 : Les principes de la protection des données.**\n\nLes notions sont juridiques, mais accessibles, et bien expliquées. \n\nPour ce faire, tu dois poursuivre sur : [MOOC RGPD](https://atelier-rgpd.cnil.fr/)\n\nCette quête est en auto-validation. Nous comptons sur toi pour être un digne représentant du RGPD dans ta future entreprise. Les données ont une valeur, nous devons en comprendre le cadre juridique et éthique."
+    }
+  ]
+}

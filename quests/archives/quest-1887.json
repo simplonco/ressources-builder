@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-07T10:47:40+01:00",
+  "locale": "fr",
+  "quest_id": 1887,
+  "revision": {
+    "id": 7681,
+    "state": "published",
+    "title": "NLP 6: Sentiment analysis",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 7606,
+      "chapter_type": "content",
+      "title": null,
+      "content": "```alert-warning\nAs-tu bien terminé ces quêtes ?\n```\n\n```quests\n1716, 1727, 1728, 1885, 1886\n```\n\n### Objectif\n\nIl est temps de réunir toutes les notions précédentes!\n\n### Challenge\n\n1. Importe [ce dataset](https://github.com/murpi/wilddata/raw/master/quests/tweets.zip) de tweets dans un DataFrame.\n2. Conserve uniquement les tweets positifs et négatifs (donc tu exclus les `neutrals`). Quel est le pourcentage de tweets positifs/négatifs ?\n3. Crée une fonction que tu appelleras `clean` qui prend pour paramètre une phrase (donc un texte `str`) et qui retourne un texte (`str`) de tokens après application d'un **stemmer** ou d'un **lemmatizer**, séparés par des espaces.\nTu peux tester ta fonction avec cette phrase, elle doit retourner quelque chose ressemblant à ce résultat :\n\n```python\nclean(\"You are better when I am well.\")\n\n>>> \"you be well when I be well .\"\n```\n\n4. Récupère la liste des stopwords anglais depuis NLTK, et copie-la dans une liste `stopwordsenglish`. Complète ta fonction `clean` pour qu'elle supprime la ponctuation et les stopwords.\n5. Applique cette fonction `clean` à la colonne `text` de ton DataFrame. Stocke le résultat dans une nouvelle colonne `clean` du DataFrame. (Le traitement peut durer 2 ou 3 minutes)\nTu dois maintenant avoir un DataFrame qui ressemble à celui-ci (moins les pronoms, la ponctuation et peut-être d'autres mots en fonction des stopwords que tu as nettoyé) :\n![image.png](https://storage.googleapis.com/quest_editor_uploads/0OnLjWvjuJG3AHYyQdoss3KBYzznt5hS.png)\n6. Copie la colonne `clean` dans une **Serie** `X`, et la colonne `sentiment` dans une **Serie** `y`. Applique un train-test split avec la taille du jeu d'entrainement à `0.75` avec le `random_state = 32`.\n7. Applique un `CountVectorizer` et entraine des modèles de classification.\n8. Applique un `TfidfVectorizer` et entraine des modèles de classification.\n9. Compare les scores, quels paramètres permettent d'avoir les meilleurs scores ?\n\nBonus : maintenant c'est à toi d'améliorer ton modèle :\n\n* En cherchant des paramètres de modèles : par gridsearch et crossvalidation par exemple ;\n* En changeant la préparation du texte : par exemple certaines ponctuations peuvent aider le modèle, le point d'exclamation notamment.\n\n### Critères de validation\n\n* Le notebook est consultable pour toute personne disposant du lien fourni par l'élève.\n* Le texte a subi le preprocessing demandé (stop words, stemmer/lemmatizer).\n* *CountVectorizer* et *TfidfVectorizer* sont utilisées pour le preprocessing, et leur performances sont comparées.\n* Les classifications de tweets sont effectués\n* Les performances des modèles sont mesurées.\n* Toutes les étapes sont réalisées.\n\n==$==\nUne solution [ici](https://colab.research.google.com/drive/1yj6WhPm34l_iqTVU1sAdEG1hLFk4s-0k?usp=sharing)"
+    }
+  ]
+}

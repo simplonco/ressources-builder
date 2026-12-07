@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-07T10:47:37+01:00",
+  "locale": "fr",
+  "quest_id": 1886,
+  "revision": {
+    "id": 14905,
+    "state": "published",
+    "title": "NLP 5 : TfIdf",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 17903,
+      "chapter_type": "content",
+      "title": null,
+      "content": "```alert-warning\nAs-tu bien terminé ces quêtes ?\n```\n\n```quests\n1716, 1727, 1728, 1885\n```\n\nContinue ton voyage dans le monde du Natural Language Processing (NLP) en explorant le **sentiment analysis** !\n\n### Objectifs\n- Connaître le principe du _sentiment analysis_\n- Comprendre la notion de _TfIdf_\n- Réaliser un _TfIdf_ grâce à scikit-learn\n\n\n### TF-IDF\n\nTF-IDF signifie **term frequency–inverse document frequency**. C'est assez proche du Bag of Words, avec un calcul supplémentaire qui améliore souvent les résultats. Le TF-IDF compte le nombre d'occurrences d'un mot dans une phrase, puis le compare au nombre d'occurrences dans le corpus de texte en entier.\n\nUn mot très présent dans l'ensemble du dataset, et très présent également dans notre phrase n'aura sans doute qu'un faible impact sur la classification. Par exemple, dans un algorithme anti-spam, le fait que le verbe `avoir` soit présents dans les spams et dans les non-spams ne va pas m'aider à les filtrer. Le TF-IDF calcule donc un ratio qui donne plus d'importance aux mots présents dans une phrase et pas spécialement dans tout le dataset. Cela permet indirectement de filtrer les stopwords, mais n'empêche pas un nettoyage préalable.\n\n| Index | Sentence |\n| ----- | -------- |\n| 0 | It is good |\n| 1 | It is not good |\n| 2 | It is very good |\n| 3 | It is bad |\n\nLe résultat du TF-IDF sera le suivant. Le mot `it`, qui est présent dans toutes les phrases, aura une importance plus faible que `not` ou `very`, qui sont présents dans une seule phrase.\n\n|  | bad | good | is | it | not | very |\n| --- | --- | ---- | --- | --- | --- | ---- |\n| 0 | 0.0 | 0.65 | 0.53 | 0.53 | 0.00 | 0.00 |\n| 1 | 0.0 | 0.46 | 0.37 | 0.37 | 0.72 | 0.00 |\n| 2 | 0.0 | 0.46 | 0.37 | 0.37 | 0.00 | 0.72 |\n| 3 | 0.8 | 0.00 | 0.42 | 0.42 | 0.00 | 0.00 |\n\n**La syntaxe**\nLa syntaxe est très proche de `CountVectorizer` :\n\n```python\nfrom sklearn.feature_extraction.text import TfidfVectorizer\ntfidf = TfidfVectorizer()\ntfidf.fit(df['sentence'])\n```\n\n**Paramètres du TF-IDF**\n\nLes paramètres sont globalement les mêmes : `lowercase`, `stop_words`, `ngram_range`, `max_features`.\n\n```resource\nhttps://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html\n# Documentation officielle avec exemples\n```\n\n```resource\nhttps://www.youtube.com/watch?v=7YacOe4XwhY&list=PLIG2x2RJ_4LTF-IIu7-J3y_yg8LRe1WZq&index=3\n# ESSENTIEL - Machine Learning TV - Feature Extraction from Text\nExplication vidéo du modèle TF-IDF.\n(de 6 minutes 48 à 11 minutes 33)\n```\n\n\n\n### Challenge - Tweetons !\n\nNous allons effectuer les mêmes missions que dans la quête précédente, afin de comparer les deux méthodes (TfIdf Vectorizer et CountVectorizer). Pour rappel, les missions étaient les suivantes :\n\n1. Importe [cet ensemble de données](https://github.com/murpi/wilddata/raw/master/quests/tweets.zip) de tweets dans un DataFrame.\n2. Ne garde que les tweets positifs et négatifs (tu excluras donc les `neutral`). Quel est le pourcentage de tweets positifs/négatifs ?\n3. Copie la colonne `text` dans une **Série** `X`, et la colonne `sentiment` dans une **Série** `y`. Applique un train test split avec le `random_state = 32`.\n4. Crée un modèle `vectorizer` avec scikit-learn en utilisant la méthode `TfidfVectorizer`.  Entraîne ton modèle sur `X_train`, puis crée une matrice de *features* `X_train_CV`. Crée la matrice `X_test_CV` sans ré-entraîner le modèle. Le format de la matrice `X_test_CV` doit être `4091x15806` avec `44633 stored elements`.\n5. Entraîne maintenant une régression logistique avec les paramètres par défaut. Tu devrais obtenir les résultats suivants : 0.932` pour le test d'entraînement, et 0.873` pour l'ensemble de test. \n\n\n### Critères de validation\n\n* Le notebook est consultable pour toute personne disposant du lien fourni par l'élève.\n* *TfidfVectorizer* est utilisée pour le preprocessing\n* La classification de tweets est faite grâce à un algorithme de régression logistique.\n* La performance de l'algorithme de régression logistique est mesurée.\n* Toutes les étapes sont réalisées."
+    },
+    {
+      "id": 17904,
+      "chapter_type": "solution",
+      "title": null,
+      "content": "### Solution proposée\n\nDans [ce notebook](https://colab.research.google.com/drive/1kVipnlU-4PCFXpgRlHFQ5sCorAooaDTk) vous allez trouver une solution possible au challenge."
+    }
+  ]
+}
