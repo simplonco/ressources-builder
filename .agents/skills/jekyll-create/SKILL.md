@@ -524,6 +524,10 @@ Si seuls des avertissements (⚠️) sont présents : les signaler à l'utilisat
 
 **Ne jamais enregistrer un brouillon contenant des erreurs (❌).**
 
+#### 9. Vérifier la hiérarchie des titres
+
+Le script ne contrôle pas le niveau des titres. Avant d'enregistrer, afficher le plan de la page et vérifier qu'il commence au `##` (voir « Hiérarchie : commencer au `##` » dans les règles de conversion).
+
 ### Étape 8 : Enregistrement dans le brouillon
 
 Ajouter une ligne dans `REGISTRY.md` sous la section « En cours » :
@@ -682,8 +686,54 @@ Ne pas ajouter ces espaces :
 
 ### Titres
 
-- Vérifier la hiérarchie logique des titres Markdown
 - Supprimer le titre "Sommaire" si présent (Jekyll génère automatiquement la TOC)
+- Aligner la hiérarchie des titres sur le thème (voir ci-dessous) : **à vérifier à chaque conversion**, dans `README.md` comme dans `solution.md`
+
+#### Hiérarchie : commencer au `##`
+
+Le thème affiche lui-même le titre de la page (front matter `title`) en `<h1>`, et son sommaire (TOC) est prévu pour une structure qui **commence au `##`**. Beaucoup de sources — en particulier les quests du parcours **infra** — structurent leurs intertitres à partir de `#`. Ne jamais recopier ces niveaux tels quels.
+
+Règles :
+
+- **Aucun `#` dans le corps de la page** : le seul `<h1>` est le titre généré par le thème.
+- Les grandes sections sont en `##`, leurs sous-sections en `###`, puis `####`.
+- **Pas de décalage aveugle** : relire le plan obtenu et corriger les niveaux incohérents de la source.
+  - Source entièrement en `#` / `##` : descendre tous les titres d'un niveau.
+  - Source mixte (ex : un seul `# Introduction` puis des `##`) : ne descendre que le `#`.
+  - Niveau sauté (`#` suivi de `###`) : ramener la sous-section juste sous sa section (`##` puis `###`).
+  - `Quiz`, `Résumé`, `Challenge` sont des sections (`##`), même si la source place le quiz en sous-titre du résumé.
+  - Les critères (`Critères de réussite`, `Critères d'acceptation`) sont une sous-section du challenge (`###`).
+- Ne pas toucher aux lignes commençant par `#` à l'intérieur des blocs de code (commentaires, shebang).
+
+Avant :
+```markdown
+# Introduction
+# 👉 Les boucles
+## La boucle `for`
+# ☝️ Résumé
+## 📝 Quiz
+# 💪 Challenge
+# 🧐 Critères d'acceptation
+```
+
+Après :
+```markdown
+## Introduction
+## 👉 Les boucles
+### La boucle `for`
+## ☝️ Résumé
+## 📝 Quiz
+## 💪 Challenge
+### 🧐 Critères d'acceptation
+```
+
+Contrôle avant l'enregistrement du brouillon — afficher le plan (hors blocs de code) et vérifier qu'il ne contient aucun `#` seul et aucun niveau sauté :
+
+```bash
+awk '/^ *```/{c=!c} !c && /^#{1,6} /' repos/{{DOMAIN}}-{{SLUG}}/README.md
+```
+
+`scripts/verify-conversion.py` compare le texte des titres, pas leur niveau : il ne détecte pas ce problème.
 
 ### Listes
 
