@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-08T15:35:08+01:00",
+  "locale": "fr",
+  "quest_id": 3957,
+  "revision": {
+    "id": 15298,
+    "state": "published",
+    "title": "Atelier - Scripts Bash 1",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18595,
+      "chapter_type": "content",
+      "title": "Exercice 1 - Compter des lignes",
+      "content": "## Objectif du script\n\nAvoir un script Bash qui affiche le nombre total de lignes de 2 fichiers.\n\n## Contraintes\n\n- Les 2 fichiers se nomment **file1** et **file2**\n- Leur nom est stocké dans 2 variables `$file1` et `$file2` données au début du script\n- **file1** contient 4 lignes de texte\n- **file2** en contient 6\n- L'affichage de sortie est :\n```\nLe nombre total de lignes est <nombre de ligne>\n```\n\n## Aide\n\nLa commande `wc` permet de compter."
+    },
+    {
+      "id": 18596,
+      "chapter_type": "content",
+      "title": "Exercice 2 - Utiliser des variables spéciales",
+      "content": "## Objectif du script\n\nAvoir un script Bash qui affiche les informations suivantes :\n- Son nom\n- Son nombre d'arguments\n- L'ensemble de ses arguments\n- Le PID du shell qui l'exécute\n\n## Contraintes\n\nL'affichage de sortie est :\n\n```\nScript : <Nom du script>\nNombre d’arguments du script : <Nombre d'arguments>\nListe des arguments : <Liste des arguments>\nPID du shell : <Numéro du PID>\n```\n\n## Aide\n\nUtiliser les variables spéciales vue dans le cours."
+    }
+  ]
+}

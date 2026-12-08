@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-08T15:35:15+01:00",
+  "locale": "fr",
+  "quest_id": 3959,
+  "revision": {
+    "id": 15300,
+    "state": "published",
+    "title": "Atelier - Scripts Bash 3",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18598,
+      "chapter_type": "content",
+      "title": "Exercice 1 - Fonction addition",
+      "content": "## Objectif du script\n\nAvoir un script Bash qui fait la somme de 2 nombres et qui affiche le résultat.\n\n## Contraintes\n\n- Les 2 nombres sont donnés en argument du script\n- On test en début de script si les 2 arguments sont bien présent. Si ce n'est pas le cas on affiche :\n```\nIl manque des nombres !\"\n```\n- Dans le script ces 2 nombres sont stockés dans les variables `nombre1` et `nombre2`\n- Une fonction `addition` est créée et utilisée\n- L'affichage de sortie est :\n```\nRésultat : <Somme des 2 nombres>\n```\n\n## Aide\n\nLes 2 variables qui contiennent la valeur des 2 nombres sont passées en argument de la fonction.\nPar exemple, pour la fonction `fonction1` les arguments `$arg1` et `$arg2` sont passés de la manière suivante : `fonction1 $arg1 $arg2`"
+    },
+    {
+      "id": 18599,
+      "chapter_type": "content",
+      "title": "Exercice 2 - Fonction soustraction",
+      "content": "## Objectif du script\n\nAvoir un script Bash qui fait la soustraction de 2 nombres et qui affiche le résultat.\n\n\n## Contraintes\n\n- Les 2 nombres sont donnés en argument du script\n- On test en début de script si les 2 arguments sont bien présent. Si ce n'est pas le cas on affiche :\n```\nIl manque des nombres !\n```\n- Dans le script ces 2 nombres sont stockés dans les variables `nombre1` et `nombre2`\n- Une fonction `soustraction` est créée et utilisée\n\nSi le résultat de la soustraction est supérieur ou égal à 0 on affiche :\n```\nRésultat : <Soustraction des 2 nombres>\n```\n\nSi le résultat est inférieur à 0, on affiche _en plus_ le message suivant :\n```\nWarning : Résultat inférieur à 0\n```\n\n\n## Aide\n\nLes 2 variables qui contiennent la valeur des 2 nombres sont passées en argument de la fonction.\nPar exemple, pour la fonction `fonction2` les arguments `$arg1` et `$arg2` sont passés de la manière suivante : `fonction2 $arg1 $arg2`"
+    },
+    {
+      "id": 18600,
+      "chapter_type": "content",
+      "title": "Exercice 3 - Menu de calcul",
+      "content": "## Objectif du script\n\nAvoir un script Bash qui affiche un menu de calcul et ensuite le résultat.\n\n\n## Contraintes\n\n- Le script est exécuté avec 3 arguments :\n  - Le premier argument est le symbole `+` ou `-`\n  - Les 2 arguments suivants sont 2 nombres\n- On test en début de script si les 3 arguments sont bien présent. Si ce n'est pas le cas on affiche :\n```\nIl manque des nombres !\n```\n- 2 fonctions **addition** et **soustraction** sont utilisées.\n\n**Fonction addition**\nSi le premier argument est `+`, les 2 nombres sont passés en paramètre d’une fonction `addition` qui fait la somme des 2 nombres.\nL'affichage de sortie est :\n```\nRésultat : <Somme des 2 nombres>\n```\n\n**Fonction soustraction** :\nSi le premier argument est `-`, les 2 nombres sont envoyés dans une fonction `soustraction` qui fait la soustraction des 2 nombres.\nSi le résultat de la soustraction est supérieur ou égal à 0 on affiche :\n```\nRésultat : <Soustraction des 2 nombres>\n```\nSi le résultat est inférieur à 0, on affiche _en plus_ le message suivant :\n```\nWarning : Résultat inférieur à 0\n```\n\n\n## Aide\n\nReprendre les 2 fonctions créées précédemment."
+    }
+  ]
+}

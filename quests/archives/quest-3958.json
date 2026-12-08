@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-08T15:35:12+01:00",
+  "locale": "fr",
+  "quest_id": 3958,
+  "revision": {
+    "id": 15299,
+    "state": "published",
+    "title": "Atelier - Scripts Bash 2",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18597,
+      "chapter_type": "content",
+      "title": "Exercice 1 - Escape game",
+      "content": "## Objectif du script\n\nCréer un script qui attend une valeur de l'utilisateur.\nTant que cette valeur n'est pas le mot `exit`, le script redemande une valeur.\n\n\n## Contraintes\n\n- La valeur `exit` est stockée dans une variable `$bonneValeur`\n- Au début du script est affiché :\n```\nDébut du jeu\n```\n- Àchaque fois qu'une valeur fausse est données, le message suivant s'affiche :\n```\nLa valeur <valeur> n'est pas la bonne\n```\n- Le script se termine uniquement lorsque la valeur **exit** est donnée\n- La valeur est stockée dans la variable `$valeur`\n- Avant de se fermer, le script affiche :\n```\nBravo tu as trouvé la valeur $bonneValeur !\n```\n\n## Aide\n\n- Tu peux utiliser la boucle `while`.\n- La commande `read` sert à enregistrer une valeur demandée à l'utilisateur dans une variable.\n  - Sous la forme `read -p \"<Message>\" <Variable>` elle affiche un `<Message>` et enregistre la valeur donnée par l'utilisateur dans la variable `<Variable>`.\n\n```alert-warning\nAttention, avec la commande `read` le nom de la variable n'a pas de `$`.\n```"
+    }
+  ]
+}
