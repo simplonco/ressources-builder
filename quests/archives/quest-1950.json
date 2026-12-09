@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-09T12:03:30+01:00",
+  "locale": "fr",
+  "quest_id": 1950,
+  "revision": {
+    "id": 15351,
+    "state": "published",
+    "title": "Active Directory Domain Services - Domaines, Arborescences et Forêts",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 18641,
+      "chapter_type": "content",
+      "title": null,
+      "content": "# Introduction\n\nPrenons un peu notre envol et intéressons-nous à la structure globale d’une architecture **Active Directory**, où l’on trouvera potentiellement plusieurs domaines, des arbres et une forêt.\n\nNous avons déjà évoqué la notion de domaine, mais voyons ce qu’est un arbre et ce qu’est une forêt, et la position d’un domaine dans tout ça.\n\n\n# 📚 Prérequis\n\nAvant de commencer, il est préférable d'avoir déjà terminé la quête suivante :\n\n```quests\n1945\n```\n\n- - -\n\n![image](https://storage.googleapis.com/quest_editor_uploads/a4c8QtXNkHUqUG7azaKXe3r12CKI6khu.jpg)\n\n# 🎯 Objectifs :\n\n✅ Comprendre le principe d'un Domaine\n✅ Comprendre le principe d'une Forêt\n\n# Sommaire\n\n- - -\n\n# 👉 La structure d'un Active Directory\n\nAD offre trois niveaux principaux : les domaines, les arborescences et les forêts.\n\nUn domaine est un groupe dans lequel sont reliés différents utilisateurs, ordinateurs et objets AD, comme les objets AD du siège social de ton entreprise.\nPlusieurs domaines peuvent être combinés dans une arborescence, et un regroupement d’arborescences constitue une forêt. \n\nN’oublie pas qu’un domaine représente un périmètre de gestion. Les objets pour un domaine donné sont stockés dans une base de données unique et peuvent être gérés ensemble.\n\nUne structure d'un  Active Directory est donc composée de :\n\n1. La forêt : structure hiérarchique d'un ou plusieurs domaines indépendants (ensemble de tous les sous domaines Active Directory).\n2. L''arborescence : domaine de toutes les ramifications. Par exemple, dans l'arbre `wilders.lan`, `data.wilders.lan` et `dev.wilders.lan` sont des sous-domaines de `wilders.lan`\n3. Le domaine : constitue les feuilles de l'arborescence. `dev.wilders.lan` peut-être un domaine au même titre que `wilders.lan`\n\n- - -\n\n# 👉 Représentation d'une Forêt AD\n\nUne forêt est un périmètre de sécurité. Les objets de différentes forêts ne peuvent pas interagir les uns avec les autres, à moins que les administrateurs de chaque forêt ne créent une relation de confiance entre elles.\n\nVoici un exemple :\n![image.png](https://storage.googleapis.com/quest_editor_uploads/kUEHnT5KWxM2KtvItgvwPMi35bTbRXXz.png)\n\nDans le schéma ci-desuss on retrouve `wilders.lan` qui va contenir les formations que propose la Wildcodeschool, puis on à le domaine `wildcodeschool.lan` qui va contenir tout les campus de la Wildcodeschool.\n\nCette structure complète contient donc :\n\n1. Deux domaines `wilders.lan` et `wildcodeschool.lan`\n2. Chacun des domaines contient une arborescence\n3. L'ensemble des domaines, sous-domaines et arborescences forme la forêt\n\n- - -\n\n# ☝️ Résumé\n\nLa structure Active Directory est composée d'objets hiérarchisés contenus dans des Unités Organisationnelles (UO). Il y a trois degrés composant l'arborescence :\n\n1. La forêt regroupe de façon hiérarchisée un ou plusieurs domaines indépendants, et donc l'ensemble des sous domaines compris dans l'Active Directory.\n2. L'arbre ou arborescence contient tous les sous-domaines dans des ramifications au sein du domaine principal.\n3. Le domaine, la plus petite unité, représente les feuilles de l'arbre. il peut s'agir de fichiers, par exemple.\n\n- - -\n\n# 💪 Challenge\n\nRéponds au quizz.\n\n# 🧐 Critères d'acceptation\n\nTu dois avoir 100% de bonnes réponses aux questions du quiz."
+    }
+  ]
+}
