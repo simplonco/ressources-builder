@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-09T11:22:40+01:00",
+  "locale": "fr",
+  "quest_id": 1454,
+  "revision": {
+    "id": 12525,
+    "state": "published",
+    "title": "DNS avec Linux Debian",
+    "description": null
+  },
+  "pages": [
+    {
+      "id": 12549,
+      "chapter_type": "content",
+      "title": null,
+      "content": "# Introduction\n\nCette quête concerne la mise en place un serveur DNS sur un système GNU/Linux en CLI (Command Line Interface) avec le Bind9.\n\n⚠️Avant de commencer cette quête, tu dois avoir terminé les quêtes suivantes :\n\n```quests\n1444\n```\n\n- - -\n\n![image](https://storage.googleapis.com/quest_editor_uploads/1x93rzVGf5W0o5TUegkZvPgLpO6uu69A.jpg)\n\n# 🤓 Objectifs :\n\n✅ Installer et configurer un service DNS sur Linux\n\n\n# 👉 Installation de DNS avec Bind9\n\nMaintenant que la résolution de nom avec le DNS n'est plus une découverte, tu peux t'attaquer à sa mise en œuvre sous GNU/Linux.\n\n```resource\nhttps://www.linuxtechi.com/install-configure-bind-9-dns-server-ubuntu-debian/\n# Tuto d'installation du serveur DNS bind 9 sous debian\n\nCette ressource montre comment faire une installation et une configuration simple du serveur DNS Bind9\n```\n\n- - - \n## 📝 Quiz\n\n```quiz\nfalse|||true|||false\n# Dans quel répertoire sont stocké les fichiers de configuration du service bind9 ? \n[x] /etc/bind/\n[] /etc/bind9/\n[] /var/bind9\n# Quel commande est utilisé pour interroger un domaine ?\n[x] dig\n[] nslookup\n[] host\n# Par défaut, quel fichier est utilisé pour effectuer une résolution inverse ?\n[x]  /etc/bind/named.conf.local\n[] /etc/bind/reverse.conf\n# Quel utilitaire est un bon moyen de s'assurer de l'absence d'erreurs avant le redémarrage du service ?\n[] name-check\n[x] named-checkzone\n[] dig\n# Quel moyen peut-être utilisé pour apporter de la sécurité supplémentaire au service ? est-il obligatoire ?\n[x] chrooté bind9 si AppArmor est désactivé\n[] Autoriser la résolution de nom uniquement en local\n[x] Facultatif\n[] Obligatoire\n# AppArmor permet-il de gérer la gestion des droits d'accès sur les applications ?\n[x] Oui\n[] Non\n```\n\n- - -\n\n\n# 💪Challenge\n\nSur une VM GNU/Linux [debian](https://www.debian.org/) en t'aidant de la ressource d'installation indiquée plus haut.\n\n```alert-info\nPense à faire un clone de ta machine (Snapshot) pour avoir un backup, au cas où tu ferais une mauvaise configuration qui rendrait ta machine inutilisable.\n\nLa configuration de daemons se faisant en général à l'aide de fichiers, il est aussi recommandé de sauvegarder chaque fichier avant modification pour pouvoir revenir en arrière aisément.\n```\n\n- Configure la carte réseau de ta machine virtuelle en \"Réseau Interne\"\n- Mettre en place un serveur DNS sur Linux avec Bind9\n- Ce serveur fait autorité sur la zone `wilders.lan`\n- Créer un enregistrement de type A et CNAME\n- Test le bon fonctionnement du serveur y compris depuis un client sur le réseau local\n\n\n# 🧐 Critères d'acceptation\n\n- La zone de recherche se nomme `wilders.lan`\n- La résolution d'adresse IP est fonctionnelle (champs A)\n- La résolution de l'alias est fonctionnelle (champs CNAME)\n- Les tests proposés permettent effectivement de valider les points ci-dessus\n- Le lien Github contient les copies d'écran montrant les configurations et les résultats"
+    }
+  ]
+}
