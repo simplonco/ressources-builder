@@ -168,7 +168,11 @@ def check_blocks_in_readme(blocks, json_content, readme_content):
         conversions['tabs'] = '<details markdown=' in readme_content
 
     if blocks['stepper']:
-        conversions['stepper'] = 'stepper' in readme_content
+        # jekyll-stepper ne reconnaît que « ````stepper » sans option (ex : nonLinear)
+        conversions['stepper'] = (
+            bool(re.search(r'^`{3,}stepper\s*$', readme_content, re.M))
+            and not re.search(r'^`{3,}stepper[ \t]+\S', readme_content, re.M)
+        )
 
     if blocks['solution']:
         conversions['solution'] = '<details' in readme_content or 'solution.md' in readme_content

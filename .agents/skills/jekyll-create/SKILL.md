@@ -583,7 +583,7 @@ Informer l'utilisateur que le brouillon a été annulé. Aucun fichier dans `reg
 | ` ```sql live\n...\n``` ` | SQL Playground (`sql-playground.html`) |
 | ` ```quests\n2114\n``` ` | Lien vers le site de la quest (utiliser registry.jsonl) |
 | ` ```ressource\n...\n``` ` | Bloc avec `{:.alert-info}` + contenu formaté |
-| ` ````stepper\n...\n```` ` ou ` ````stepper nonLinear\n...\n```` ` | Pass-through (plugin `jekyll-stepper`) |
+| ` ````stepper\n...\n```` ` ou ` ````stepper nonLinear\n...\n```` ` | ` ````stepper ` (plugin `jekyll-stepper`) — retirer `nonLinear` : le plugin ne reconnaît que `stepper` seul |
 | ` ````solution\n...\n```` ` | `<details>` ou fichier `solution.md` séparé |
 | ` ```youtube\nURL\n``` ` | Lien markdown vers la vidéo |
 | ` ````tabs\n...\n```` ` | Dépliants `<details markdown="1">` avec `<summary>` |
@@ -1185,6 +1185,8 @@ Contenu markdown de l'étape 2.
 `````
 
 Les blocs steppers utilisent 4 backticks pour permettre l'imbrication de blocs de code à 3 backticks.
+
+**Aucune option après `stepper`** : le plugin ne détecte que la ligne ` ````stepper ` exacte. Une source en ` ````stepper nonLinear ` doit devenir ` ````stepper ` ; sinon le bloc s'affiche en texte brut.
 
 ### Liens vers des ressources externes
 
