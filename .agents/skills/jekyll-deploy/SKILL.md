@@ -161,6 +161,8 @@ Ajouter une entrée dans `registry.jsonl` avec le statut `done` :
 
 Note : le champ `id` est optionnel (uniquement pour les ressources créées via quest JSON). Le champ `level` est obligatoire et vaut `débutant`, `intermédiaire` ou `avancé`.
 
+Si la ligne « En cours » de `REGISTRY.md` se termine par `— import de {URL}` (ressource importée par le skill `wcs-import`), ajouter le champ `"source_url": "{URL}"` à l'entrée, sans `id`.
+
 #### 7.3 Régénérer les registres
 
 ```bash

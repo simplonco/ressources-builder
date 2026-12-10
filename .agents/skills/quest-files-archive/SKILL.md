@@ -44,7 +44,7 @@ mv quests/todo/quest-{id}.json quests/archives/quest-{id}.json
 
 Si le fichier est déjà dans `quests/archives/` (cas d'un re-archivage) : ne rien faire.
 
-**Variantes** : pas de JSON à déplacer — passer directement à l'étape 3.
+**Variantes** et **imports Wild Code School** (`wcs-import`, fiche avec `source_url`) : pas de JSON à déplacer — passer directement à l'étape 3.
 
 ### Étape 3 : Déplacement du dépôt local
 

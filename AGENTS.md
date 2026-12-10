@@ -80,7 +80,9 @@ ressources-builder/
 │       │   └── SKILL.md
 │       ├── quest-files-archive/  # Archivage fichiers
 │       │   └── SKILL.md
-│       └── create-variant/       # Création de variante
+│       ├── create-variant/       # Création de variante
+│       │   └── SKILL.md
+│       └── wcs-import/           # Import Wild Code School
 │           └── SKILL.md
 ├── .opencode/
 │   └── opencode.json             # Config opencode (agent build + temperature: 0)
@@ -106,10 +108,12 @@ ressources-builder/
 | `jekyll-deploy` | Déploiement GitHub Pages | Pousser un site Jekyll sur GitHub + ajouter la fiche au registre (Terminé) |
 | `quest-files-archive` | Archivage fichiers | Déplacer le JSON et le repo local vers archives/ après déploiement |
 | `create-variant` | Création de variante | Créer une variante d'une ressource existante (clone + ligne En cours) |
+| `wcs-import` | Import Wild Code School | Reprendre une ou plusieurs ressources GitHub Pages du compte WildCodeSchool et les adapter au thème Simplon (création locale) |
 
 ### Entrées
 
 - `quests/todo/quest-{id}.json` : fichiers source au format JSON
+- URLs `https://wildcodeschool.github.io/{repo}/` : ressources Wild Code School à importer (`Importe {url} [{url} …]`)
 
 ### Sorties
 
