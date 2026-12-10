@@ -2,6 +2,9 @@
 
 | Titre | Niveau | Variante de | ID | Repos | Site |
 |-------|--------|-------------|-----|-------|------|
+| [Atelier : Git / GitHub](#atelier-git-github) | débutant | — | — | [dev-web-atelier-git-github](https://github.com/simplonco/dev-web-atelier-git-github) | [dev-web-atelier-git-github](https://simplonco.github.io/dev-web-atelier-git-github/) |
+| [Atelier : HTML/CSS Basics](#atelier-html-css-basics) | débutant | — | — | [dev-web-atelier-html-css-basics](https://github.com/simplonco/dev-web-atelier-html-css-basics) | [dev-web-atelier-html-css-basics](https://simplonco.github.io/dev-web-atelier-html-css-basics/) |
+| [Atelier : HTML/CSS Responsive](#atelier-html-css-responsive) | débutant | — | — | [dev-web-atelier-html-css-responsive](https://github.com/simplonco/dev-web-atelier-html-css-responsive) | [dev-web-atelier-html-css-responsive](https://simplonco.github.io/dev-web-atelier-html-css-responsive/) |
 | [CSS 1 : Introduction](#css-1-introduction) | débutant | — | 1924 | [dev-web-css-1-introduction](https://github.com/simplonco/dev-web-css-1-introduction) | [dev-web-css-1-introduction](https://simplonco.github.io/dev-web-css-1-introduction/) |
 | [CSS 2 : Inspecteur](#css-2-inspecteur) | débutant | — | 2427 | [dev-web-css-2-inspecteur](https://github.com/simplonco/dev-web-css-2-inspecteur) | [dev-web-css-2-inspecteur](https://simplonco.github.io/dev-web-css-2-inspecteur/) |
 | [CSS 3 : Box model](#css-3-box-model) | débutant | — | 1680 | [dev-web-css-3-box-model](https://github.com/simplonco/dev-web-css-3-box-model) | [dev-web-css-3-box-model](https://simplonco.github.io/dev-web-css-3-box-model/) |
