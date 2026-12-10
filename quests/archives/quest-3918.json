@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-12-10T09:59:26+01:00",
+  "locale": "fr",
+  "quest_id": 3918,
+  "revision": {
+    "id": 15076,
+    "state": "published",
+    "title": "Déploiement PXE avec WDS, MDT",
+    "description": "Installation et configuration d'un serveur de déploiement automatisé WDS"
+  },
+  "pages": [
+    {
+      "id": 18225,
+      "chapter_type": "content",
+      "title": "🧩 Introduction",
+      "content": "Dans cet atelier, tu vas plonger dans le déploiement automatisé de systèmes d'exploitation à travers un scénario concret : configurer un serveur Windows 2022 avec WDS et MDT, préparer une image Windows 11, et déployer cette image via le réseau en utilisant le boot PXE. Tu découvriras comment mettre en place une infrastructure complète de déploiement dans un environnement virtualisé avec VirtualBox.\n\n## 🤓 Objectifs\n\n✅ Installer et configurer WDS sur Windows Server 2022\n✅ Installer et configurer MDT avec Windows ADK\n✅ Importer une image Windows 11 dans MDT\n✅ Ajouter des applications dans MDT \n✅ Déployer via PXE"
+    },
+    {
+      "id": 18226,
+      "chapter_type": "content",
+      "title": "🔎 Qu'est-ce que WDS et MDT ?",
+      "content": "**WDS** (Windows Deployment Services) est un rôle Windows Server qui permet de déployer des systèmes d'exploitation via le réseau en utilisant le boot PXE. Il offre :\n\n- Un serveur TFTP pour le boot PXE\n- Un référentiel d'images pour le déploiement Windows\n- Une interface de gestion des images\n\n**MDT** (Microsoft Deployment Toolkit) est un outil gratuit de Microsoft qui permet d'automatiser le déploiement de Windows. Il offre :\n\n- La personnalisation des images Windows\n- L'automatisation des installations\n- L'ajout d'applications, pilotes et mises à jour\n- La création de séquences de tâches personnalisées"
+    },
+    {
+      "id": 18227,
+      "chapter_type": "content",
+      "title": "🖥️ Préparation de l'environnement virtualisé",
+      "content": "Dans un environnement professionnel, WDS et MDT sont généralement installés sur un serveur physique connecté au réseau de l’entreprise. \n\nPour cet atelier, tu peux utiliser un hyperviseur pour simuler cet environnement, comme **VMware Workstation**, **Hyper-V**, ou tout autre logiciel de virtualisation de ton choix.\n\n```alert-warning\nPour cet atelier, tu peux utiliser un hyperviseur de ton choix. VirtualBox, VMware ou hyper-*V à condition de configurer correctement les machines virtuelles pour le démarrage PXE en mode UEFI, ce qui est essentiel pour le déploiement de Windows 11 sur des machines modernes.\n```\nAvant de commencer le déploiement, installe l’hyperviseur choisi sur ton poste et crée les machines virtuelles nécessaires.\n### 📊 Création des machines virtuelles\n\n\n#### 1. Serveur WDS/MDT (Windows Server 2022)\n\n- **Nom** : SRV-WDS\n- **CPU** : 2 cœurs minimum\n- **RAM** : 4 Go minimum\n- **Disque dur** : 80 Go minimum\n- **Réseau** : Carte réseau interne\n     **Name**: LAN\n- **OS** : Windows Server 2022\n- **IP Statique** : 192.168.1.150\n\n#### 2. Machine cliente \n\n\n- **Nom** : CLIENT-W11\n- **Carte mère** : Activer EFI \n- **CPU** : 2 cœurs minimum\n- **RAM** : 4 Go minimum\n- **Disque du**r : 60 Go minimum\n- **Réseau** : Carte réseau interne\n     **Name**: LAN\n     Type d'interface para-virtuel\n- **OS** : _n'attache pas d'image d'image `.iso`_"
+    },
+    {
+      "id": 18228,
+      "chapter_type": "content",
+      "title": "📡 Installation et configuration du rôle WDS",
+      "content": "### Installation du rôle WDS\nUne fois que Windows Server 2022 est installé, configuré le réseau en statique (IP Statique : 192.168.1.150/24) et renommé en **SRV-WDS** :\n1. Ouvre le **Gestionnaire de serveur**.\n2. Clique sur **Ajouter des rôles et des fonctionnalités**.\n3. Sélectionne **Installation basée sur un rôle ou une fonctionnalité**, puis clique sur **Suivant**.\n4. Sélectionne le serveur local, puis clique sur **Suivant**.\n5. Dans la liste des rôles, coche **Windows Deployment Service (WDS)** et **DHCP**.\n\n```alert-warning\nImportant : Installer DHCP et WDS sur le même serveur est courant en environnement de test. Cependant, cela nécessite une configuration spécifique dans WDS (que nous ferons plus tard) pour qu'il gère les options PXE du DHCP (options 60, 66, 67) et éviter les conflits de port.\n```\n6. Une fenêtre s'ouvre pour ajouter les fonctionnalités requises. Clique sur **Ajouter des fonctionnalités**, puis sur **Suivant**.\n7. Clique sur **Suivant** dans l'écran des fonctionnalités.\n8. Accepte les services de rôle par défaut (Serveur de transport et Serveur de déploiement), puis clique sur **Suivant**.\n9. Clique sur **Installer** pour lancer l'installation.\n\n### Configuration du DHCP et création de l’étendue\n1. Ouvre le Gestionnaire de serveur sur **SRV-WDS**, puis clique sur le drapeau (notifications) en haut à droite pour finaliser la configuration du rôle **DHCP** à l’aide de l’assistant.\n2. Accède à la console **DHCP** via **Outils  > DHCP**.\n3. Crée une nouvelle étendue :\n   - Fais un clic droit sur **IPv4** >  **Nouvelle étendue**.\n   - Donne un nom et une description à l’étendue.\n   - Définis la plage d’adresses IP : début à `192.168.1.10`, fin à `192.168.1.20`, masque `255.255.255.0`.\n   - Laisse la durée du bail par défaut ou adapte-la selon tes besoins.\n   - Configure les options **DHCP** si besoin _(passerelle,DNS)._\n4. Termine l’assistant en activant l’étendue.\n\n\n\n### Configuration initiale de WDS\n\n1.  ouvre la console de gestion des **Services de déploiement Windows** depuis le menu **Outils** du Gestionnaire de serveur.\n2. Dans l'arborescence de gauche, fait un clic droit sur le nom de ton serveur et sélectionne **Configurer le serveur**.\n3. Dans l'assistant de configuration, clique sur **Suivant**.\n4. Sélectionne **Serveur autonome** (puisque nous n'utilisons pas Active Directory), puis clique sur **Suivant**.\n5. Spécifie le chemin du dossier de stockage des images (par défaut,`C:\\RemoteInstall`). Il est recommandé d'utiliser un disque différent de celui du système. Clique ensuite sur **Suivant**.\nClique sur **Suivant**.\n6. Pour les paramètres de réponse PXE, sélectionne **Répondre à tous les ordinateurs clients (connus et inconnus)**, puis clique sur **Suivant**.\n7. Clique sur **Terminer** pour finaliser la configuration initiale.\n8. Décoche **Ajouter des images maintenant**\n```alert-info\n💡 Si tu ne disposes pas d'un second disque dur, tu peux utiliser le disque système, mais un avertissement s'affichera. Tu peux l'ignorer pour cet environnement de test.\n```"
+    },
+    {
+      "id": 18229,
+      "chapter_type": "content",
+      "title": "📦 Installation des prérequis pour MDT",
+      "content": "Avant d'installer MDT, nous devons d'abord installer les composants nécessaires à son fonctionnement :\n\n### Installation de Windows ADK (Assessment and Deployment Kit)\n\n1. Télécharge l'Assistant d'installation de Windows ADK pour Windows 11 depuis le site de Microsoft :\n[https://docs.microsoft.com/fr-fr/windows-hardware/get-started/adk-install](https://docs.microsoft.com/fr-fr/windows-hardware/get-started/adk-install)\n![Liens de télévchargement ADK](https://storage.googleapis.com/assets_upload_prod/1KECvV0HG9HrKnz1UfuHP2H4TbdX5kj5.png)\n2. Exécute le fichier téléchargé sur ton serveur WDS.\n3. Dans l'assistant d'installation garde toutes les fonctionnalités par défaut.\n4. Clique sur **Installer** pour lancer l'installation.\n\n### Installation de Windows PE (Preinstallation Environment)\n\n1. Télécharge l'add-on Windows PE pour ADK depuis le même site Microsoft.\n![lien de téléchargement WinPE](https://storage.googleapis.com/assets_upload_prod/X4S3eWQ6Ba2K43Ir4CBE3zKaQRWDzOYP.png)\n2. Exécute le fichier téléchargé.\n3. Dans l'assistant d'installation garde tout par défaut.\n4. Clique sur **Installer** pour lancer l'installation."
+    },
+    {
+      "id": 18230,
+      "chapter_type": "content",
+      "title": "🛠️ Installation et configuration de MDT",
+      "content": "### Installation de MDT\n\n1. Télécharge Microsoft Deployment Toolkit (MDT) depuis le site de Microsoft _(Choisis la vérsion x64)_ :\n[https://www.microsoft.com/en-us/download/details.aspx?id=54259](https://www.microsoft.com/en-us/download/details.aspx?id=54259)\n2. Exécute le fichier d'installation sur ton serveur WDS.\n3. Accepte le contrat de licence.\n4. Choisis l'emplacement d'installation (par défaut : `C:\\Program Files\\Microsoft Deployment Toolkit`).\n5. Clique sur **Suivant**, puis sur **Installer**.\n6. Une fois l'installation terminée, clique sur **Terminer**.\n\n### Création d'un partage de déploiement MDT\n\n1. Ouvre la **Console Microsoft Deployment Toolkit** (Deployment Workbench) depuis le menu Démarrer.\n2. Dans l'arborescence de gauche, fais un clic droit sur **Deployment Shares** et sélectionne **New Deployment Share**.\n3. Spécifie le chemin du partage de déploiement (par défaut,`C:\\Deployment Share`). Il est recommandé d'utiliser un disque différent de celui du système. Clique ensuite sur **Suivant**.\n4. Laisse le nom du partage par défaut (`DeploymentShare$`) ou modifie-le selon tes préférences.\n5. Entre une description pour le partage (facultatif).\n6. Laisse les options par défaut pour les paramètres restants.\n7. Clique sur **Suivant**, puis sur **Terminer** pour créer le partage de déploiement.\n\n```alert-info\n💡 Si tu ne disposes pas d'un second disque dur, tu peux utiliser le disque système `C:\\`\n```"
+    },
+    {
+      "id": 18231,
+      "chapter_type": "content",
+      "title": "📀 Import d'une image Windows 11",
+      "content": "Sur le serveur SRV-WDS, télécharge l’image ISO de Windows 11 depuis le site de Microsoft  :\nhttps://www.microsoft.com/fr-fr/software-download/windows11\n1. Monte l'ISO Windows 11 en faisant un clic droit dessus et en sélectionnant **Monter**.\n2. Dans la console MDT, développe ton partage de déploiement.\n3. Fais un clic droit sur **Operating Systems** et sélectionne **New Folder**.\n4. Nomme le dossier `Windows 11` et clique sur **Suivant** puis **Terminer**.\n5. Fais un clic droit sur le dossier **Windows 11** et sélectionne **Import Operating System**.\n6. Sélectionne **Full set of source files** et clique sur **Suivant**.\n7. Spécifie le chemin vers les fichiers source de Windows 11 (le lecteur où tu as monté l'ISO `E:\\` par exemple).\n8. Pour le nom du répertoire de destination, saisis `Windows 11 Pro`.\n9. Clique sur **Suivant** puis sur **Terminer**.\n\nL’importation peut prendre plusieurs minutes. Une fois terminée, tu peux supprimer toutes les éditions de Windows 11 sauf la version **Pro** : il te suffit de sélectionner une ou plusieurs images non désirées dans la console, puis de cliquer sur **Supprimer**.\n\n![Workbench](https://storage.googleapis.com/assets_upload_prod/dxM0Px5qTWQtv2UkHHnTDIqS1ZOJbE2G.png)"
+    },
+    {
+      "id": 18232,
+      "chapter_type": "content",
+      "title": "📦 Ajout d'applications dans MDT",
+      "content": "### Organisation des sources d'applications\n\n1. Crée un dossier `C:\\MDT_Applications` sur ton serveur.\n2. Dans ce dossier, crée un sous-dossier pour chaque application :\n    - `C:\\MDT_Applications\\Firefox`\n3. Télécharger **Firefox** dans sa version **.msi**, rends-toi sur la page officielle dédiée aux entreprises :\nhttps://www.mozilla.org/fr/firefox/enterprise/#download\n4. Clique ensuite sur « Téléchargements pour les Entreprises » et choisis l’installer MSI.\n![firefox msi](https://storage.googleapis.com/assets_upload_prod/QD3VpB2lWccKxmWVdop91guzdyi5D1Zm.png)\n\n5.Copie le fichier d'installation dans le dossier `C:\\MDT_Applications\\Firefox`\n\n\n```alert-warning\nLes fichiers d'installation doivent impérativement être au format **.msi (Microsoft Software Installer)** et non **.exe**. La plupart des logiciels utilisés en environnement professionnel proposent une version **.msi** adaptée au déploiement automatisé.\n```\n\n### Ajout de Firefox dans MDT\n\n1. Dans la console MDT, développe ton partage de déploiement.\n2. Fais un clic droit sur **Applications** et sélectionne **New Folder**.\n3. Nomme le dossier `Navigateurs` et clique sur **Suivant** puis **Terminer**.\n4. Fais un clic droit sur le dossier **Navigateurs** et sélectionne **New Application**.\n5. Sélectionne **Application with source files** et clique sur **Suivant**.\n6. Remplis les informations suivantes :\n    - **Éditeur** : `Mozilla`\n    - **Nom de l'application** : `Mozilla Firefox`\n    - **Version** : (version actuelle, par exemple `138.0.4`)\n    - **Langue** : `Français`\n7. Clique sur **Suivant**.\n8. Spécifie le chemin source : `C:\\MDT_Applications\\Firefox`.\n9. Pour le répertoire de destination, conserve la valeur par défaut.\n10.  Si tu renommes le fichier MSI en quelque chose de plus générique comme Firefox.msi, tu peux simplement saisir Firefox.msi /quiet.\nAssure-toi que le nom du fichier MSI dans la ligne de commande correspond exactement au nom du fichier présent dans le dossier source, sinon l’installation échouera.\n```alert-warning\nAssure-toi que le nom utilisé dans la ligne de commande correspond exactement au nom du fichier **.msi** présent dans le dossier source, sinon l’installation échouera.\n```\n11. Clique sur **Suivant** puis sur **Terminer**.\n\n```alert-info\n💡 Pour chaque application, note son GUID qui apparaît dans ses propriétés **(clic droit > Propriétés)**. Tu en auras besoin plus tard pour la configuration.\n![propriété application](https://storage.googleapis.com/assets_upload_prod/YJuPAGfEcYk3K8mlUZrR50A2CngcFTfR.png) \n```"
+    },
+    {
+      "id": 18233,
+      "chapter_type": "content",
+      "title": "🔬 Exercice",
+      "content": "**Ajoute une troisième application de ton choix dans MDT :**\n\n1. Crée un dossier approprié pour les sources\n2. Importe l'application dans MDT\n3. Vérifie qu'elle apparaît dans la console"
+    },
+    {
+      "id": 18242,
+      "chapter_type": "content",
+      "title": "⚠️ Alerte",
+      "content": "```alert-warning\nAvant de commencer cette étape, crée deux dossiers dans le répertoire de MDT afin d’éviter une erreur sur la page des propriétés :\n\n1. Accède au chemin suivant :\n`C:\\Program Files (x86)\\Windows Kits\\10\\Assessment and Deployment Kit\\Windows Preinstallation Environment\\`\n2. Dans le dossier **Windows Preinstallation Environment**, crée un nouveau dossier nommé `x86`.\n3. À l’intérieur du dossier `x86`, crée un dossier supplémentaire nommé `WinPE_OCs`.\n4. Vérifie que tu obtiens bien l’arborescence suivante :\n`C:\\Program Files (x86)\\Windows Kits\\10\\Assessment and Deployment Kit\\Windows Preinstallation Environment\\x86\\WinPE_OCs`\n```"
+    },
+    {
+      "id": 18234,
+      "chapter_type": "content",
+      "title": "🗒️ Création d'une séquence de tâches",
+      "content": "1. Dans la console MDT, développe ton partage de déploiement.\n2. Fais un clic droit sur **Task Sequences** et sélectionne **New Folder**.\n3. Nomme le dossier `Windows 11` et clique sur **Suivant** puis **Terminer**.\n4. Fais un clic droit sur le dossier **Windows 11** et sélectionne **New Task Sequence**.\n5. Remplis les informations suivantes :\n    - **Task sequence ID** : `W11-STANDARD`\n    - **Task sequence name** : `Windows 11 Pro Déploiement Standard`\n    - **Commentaires** : `Déploiement standard de Windows 11 Pro`\n6. Clique sur **Suivant**.\n7. Sélectionne le modèle **Standard Client Task Sequence**.\n8. Clique sur **Suivant**.\n9. Sélectionne l'image Windows 11 que tu as importée.\n10. Clique sur **Suivant**.\n11. Saisis les informations suivantes :\n    - **Full Name** : `Wilder`\n    - **Organization** : `WCS`\n    - **Internet Explorer home page** : laisse vide\n12. Clique sur **Suivant**.\n13. Saisis le clé de produit Windows ou coche **Do not specify a product key at this time**.\n14. Clique sur **Suivant**.\n15. Saisis un mot de passe administrateur local (pour la machine Windows 11 déployée)\n16. Clique sur **Suivant** puis sur **Terminer**."
+    },
+    {
+      "id": 18235,
+      "chapter_type": "content",
+      "title": "📝 Configuration pour le choix des applications dans WinPE",
+      "content": "Pour permettre à l'utilisateur de choisir les applications à installer pendant le déploiement, tu dois modifier le fichier `CustomSettings.ini` :\n\n1. Dans la console MDT, développe ton partage de déploiement.\n2. Fais un clic droit sur ton partage de déploiement et sélectionne **Properties**.\n3. Dans l’onglet **General**, décoche la case **x86**.\n3. Clique sur l'onglet **Rules**.\n4. Dans le champ de texte, modifie le contenu pour qu’il ressemble à ceci : cela permettra de sauter certaines étapes pendant le déploiement.\n```ini\n[Settings]\nPriority=Default\nProperties=MyCustomProperty\n\n[Default]\n_SMSTSORGNAME=Mon Organisation\nOSInstall=Y\nSkipCapture=YES\nSkipAdminPassword=YES\nSkipProductKey=YES\nSkipComputerBackup=YES\nSkipBitLocker=YES\nSkipTimeZone=YES\nSkipLocaleSelection=YES\nKeyboardLocale=fr-FR\nUserLocale=fr-FR\nUILanguage=fr-FR\nTimeZoneName=Romance Standard Time\nSkipDomainMembership=YES\nJoinWorkgroup=WORKGROUP\nSkipSummary=YES\nSkipFinalSummary=YES\nFinishAction=REBOOT\nSkipApplications=NO\n```\n````alert-info\nPour précocher certaines applications par défaut (mais laisser le choix à l'utilisateur), tu peux ajouter ces lignes (remplace les GUID par ceux de tes applications) :\n\n```ini\nApplications001={ff2ebeb4-9612-4dbd-bd11-1d7a935317b5}\nApplications002={5ec2df21-3d49-44c8-8518-e00f07f14e7f}\n```\nPour rendre certaines applications obligatoires (cochées et grisées), tu peux utiliser :\n\n```ini\nMandatoryApplications001={ff2ebeb4-9612-4dbd-bd11-1d7a935317b5}\n```\n````\n5. Clique sur **OK** pour sauvegarder les modifications."
+    },
+    {
+      "id": 18236,
+      "chapter_type": "content",
+      "title": "🔬 Exercice",
+      "content": "**Identifie le GUID de Firefox dans ta console MDT et configure-le comme application préséléctionnée dans CustomSettings.ini.**"
+    },
+    {
+      "id": 18237,
+      "chapter_type": "content",
+      "title": "🖼️ Génération de l'image boot et import dans WDS",
+      "content": "1. Dans la console MDT, fais un clic droit sur ton partage de déploiement et sélectionne **Update Deployment Share**.\n2. Sélectionne **Completely regenerate the boot images** pour créer de nouvelles images de démarrage.\n3. Clique sur **Suivant**, puis sur **Terminer** pour lancer la génération.\n4. Cette opération peut prendre plusieurs minutes. Une fois terminée, tu trouveras les fichiers d'image de démarrage (`.wim` et `.iso`) dans le dossier `\\Boot` de ton partage de déploiement.\n\n![capture deploymentshare](https://storage.googleapis.com/assets_upload_prod/qjXbkkPPqSMZjjNOX5aLpI2TroKveiYo.png)"
+    },
+    {
+      "id": 18238,
+      "chapter_type": "content",
+      "title": "📡 Ajout des images à WDS",
+      "content": "### Ajout de l'image de démarrage\n\n1. Ouvre la **Console de gestion des services de déploiement Windows**.\n2. Développe ton serveur, puis fais un clic droit sur **Images de démarrage** et sélectionne **Ajouter une image de démarrage**.\n3. Parcours l'emplacement de l'image de démarrage générée par MDT (par exemple, `C:\\DeploymentShare\\Boot\\LiteTouchPE_x64.wim`).\n4. Entre un nom et une description pour l'image de démarrage.\n5. Clique sur **Suivant**, puis sur **Terminer** pour ajouter l'image de démarrage.\n\n### Configuration des options PXE\n\n1. Dans la console WDS, fais un clic droit sur ton serveur et sélectionne **Propriétés**.\n2. Accède à l'onglet **Démarrer**.\n3. Choisis **Toujours continuer le démarrage PXE** sur les deux sections.\n![](https://storage.googleapis.com/assets_upload_prod/hycfx2DQd1FkHQ2wiiA5JIqiPL5RUMjQ.png)\n\n5. Accède à l'onglet **DHCP** et coche les deux cases.\n![](https://storage.googleapis.com/assets_upload_prod/LWytFuQSRb3lDmBOZc9IYZAalDxy2zKe.png)\n5. Clique sur **OK** pour enregistrer les modifications.\n```alert-warning\nSi le serveur **DHCP** n’est pas le même que le serveur **WDS** sur ton réseau, tu peux laisser les deux cases de l’onglet **DHCP** décochées.\n```"
+    },
+    {
+      "id": 18239,
+      "chapter_type": "content",
+      "title": "🚀 Déploiement de Windows 11",
+      "content": "### Préparation de la machine cliente\n\n1. Crée une nouvelle machine virtuelle dans VirtualBox pour le client **(CLIENT-W11)**.\n2. Assure-toi que le réseau est configuré sur le même réseau interne que ton serveur **WDS**.\n3. Configure l'ordre de démarrage pour démarrer en premier à partir du réseau **(PXE)**.\n4. Démarre la machine virtuelle.\n\n### Processus de déploiement\n\n1. La machine cliente démarre via PXE et se connecte au serveur WDS.\n![pxe screen](https://storage.googleapis.com/assets_upload_prod/n5WVNbuX6FBP1eiEsEW3BMEy5wEphKFk.png)\n\n2. L'assistant de déploiement MDT s'affiche, choisis le français.\n![winpe screen](https://storage.googleapis.com/assets_upload_prod/IqNtryTaoLXainc4XYMg75stKjEemONu.png)\n3.Renseigne le compte administrateur du serveur SRV-WDS et son mot de passe.\nNom d'utilisateur : SRV-WDS\\Administrateur ou simplement .\\Administrateur (pour un compte local sur le serveur SRV-WDS).\nMot de passe : Le mot de passe de l'administrateur de SRV-WDS.\nDomaine : Laisse ce champ vide ou saisis . ou WORKGROUP si le champ est obligatoire (puisque WDS est en standalone).\n![](https://storage.googleapis.com/assets_upload_prod/hz3fOfHdgZLdeH32iBi1Ql95K009kVaP.png)\n4. Sélectionne la séquence de tâches pour déployer Windows 11.\n![](https://storage.googleapis.com/assets_upload_prod/hLcVQeH9JlKMTvIGeJizZFXzPs0bemsM.png)\n5. Le déploiement commence automatiquement selon les paramètres que tu as configurés.\n![](https://storage.googleapis.com/assets_upload_prod/YRfN0G3OSH6Hi4diHmLsHq3R8frZ6RDH.png)\n6. Une fois le déploiement terminé, la machine redémarre sur Windows 11.\n```alert-success\n🎉 Félicitations ! Tu as réussi à mettre en place un serveur de déploiement WDS avec MDT et à déployer Windows 11 via PXE.\n```"
+    },
+    {
+      "id": 18240,
+      "chapter_type": "content",
+      "title": "📚 Ressources complémentaires",
+      "content": "- [Documentation officielle Microsoft pour WDS](https://docs.microsoft.com/fr-fr/windows/deployment/deploy-windows-mdt/deploy-windows-10-with-the-microsoft-deployment-toolkit)\n- [Guide de déploiement MDT pour Windows](https://docs.microsoft.com/fr-fr/windows/deployment/deploy-windows-mdt/deploy-a-windows-10-image-using-mdt)\n- [Dépannage des problèmes courants avec WDS et MDT](https://docs.microsoft.com/fr-fr/windows/deployment/deploy-windows-mdt/troubleshoot-windows-deployment)"
+    },
+    {
+      "id": 18241,
+      "chapter_type": "content",
+      "title": "🎉  Conclusion",
+      "content": "En complétant cet atelier de déploiement Windows 11 avec WDS et MDT  tu as appris à configurer un serveur de déploiement complet qui permet d'installer Windows 11 sur de multiples postes de travail de manière standardisée et efficace.\n\n\n## 🌟 Pour aller plus loin\n\n- Automatiser davantage le déploiement avec des fichiers de réponse (unattend.xml)\n- Ajouter des pilotes spécifiques pour tes modèles de machines\n- Configurer des profils de sélection pour gérer différents ensembles d'applications\n- Intégrer des scripts de personnalisation post-installation"
+    }
+  ]
+}
