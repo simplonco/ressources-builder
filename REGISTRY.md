@@ -2,10 +2,10 @@
 
 ## 🔄 En cours (0)
 
-## ✅ Terminé (289)
+## ✅ Terminé (300)
 
 - [autre](registry/autre.md) (1)
 - [data](registry/data.md) (94)
 - [design](registry/design.md) (3)
 - [dev-web](registry/dev-web.md) (87)
-- [infra](registry/infra.md) (104)
+- [infra](registry/infra.md) (115)
